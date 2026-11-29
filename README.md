@@ -76,11 +76,21 @@ Centered on a persistent hierarchical **Design Tree**, it couples **AIGC visual 
 
 > **开源计划**：文档站整理、基准案例与开源打包正在进行中，**预计于 2026 年底在本仓库正式开源**。欢迎 Star / Watch 关注发布动态。
 
+### 全栈闭环架构（SOARLAB Space Open-Source Stack）
+
+<p align="center">
+  <img src="assets/space-stack-architecture-zh.png" alt="AI Agent 驱动的空间机器人全栈闭环架构图" width="920">
+</p>
+
 ---
 
 <a id="soarlab-space-open-source-stack"></a>
 
 ## SOARLAB Space Open-Source Stack (Late 2026)
+
+<p align="center">
+  <img src="assets/space-stack-architecture-en.png" alt="AI-Agent-Driven Space-Robot Stack Architecture (English)" width="920">
+</p>
 
 > Full stack overview page / 开源全景页: [**www.soar-lab.org/space-stack/**](https://www.soar-lab.org/space-stack/) · [**中文版**](https://www.soar-lab.org/zh/space-stack/)
 
