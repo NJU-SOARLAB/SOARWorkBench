@@ -86,7 +86,7 @@ Centered on a persistent hierarchical **Design Tree**, it couples **AIGC visual 
 
 | Pillar | Repository | Focus |
 | --- | --- | --- |
-| **Perception / 感知** | [**NJU-SOARLAB/D2SLAM2.0**](https://github.com/NJU-SOARLAB/D2SLAM2.0) | Decentralized collaborative visual-inertial-GNSS SLAM on ROS 2 |
+| **Perception / 感知** | [**NJU-SOARLAB/D2SLAM2.0**](https://github.com/NJU-SOARLAB/D2SLAM2.0) | Aerial swarm collaborative SLAM & planetary/lunar powered-descent VIO on ROS 2 |
 | **Simulation / 仿真** | [**NJU-SOARLAB/SOARSpaceLab**](https://github.com/NJU-SOARLAB/SOARSpaceLab) | Space-robot orbital physics, dual-arm manipulation & VR teleoperation platform |
 | **Mechanical Design / 机械设计构建** | [**NJU-SOARLAB/SOARWorkBench**](https://github.com/NJU-SOARLAB/SOARWorkBench) | Agent-oriented parametric CAD & mechanical design workbench for complex robots *(this repo)* |
 
