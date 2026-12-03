@@ -1,0 +1,126 @@
+{
+  "id": "apollo-lm",
+  "title": {
+    "zh": "Apollo 11 登月舱 LM-5 “Eagle” 1:1 复刻",
+    "en": "Apollo 11 Lunar Module LM-5 “Eagle”, 1:1 replica"
+  },
+  "summary": {
+    "zh": "按 NASA 公开数据 1:1 复刻的两级登月舱：386 件参数化零件、湿重 15,123.8 kg，带 DPS 双轴云台与可拆分的上升级。",
+    "en": "A two-stage lunar module rebuilt at 1:1 from public NASA data: 386 parametric parts, 15,123.8 kg wet mass, a two-axis DPS gimbal and a separable ascent stage."
+  },
+  "tags": [
+    "spacecraft",
+    "forward-design",
+    "aigc-concept"
+  ],
+  "author": {
+    "name": "SOARLAB",
+    "url": "https://www.soar-lab.org/"
+  },
+  "date": "2026-11-24",
+  "license": "CC-BY-4.0",
+  "cover": "cover.jpg",
+  "models": [
+    {
+      "id": "main",
+      "label": {
+        "zh": "整机（着陆腿展开）",
+        "en": "Full vehicle, gear deployed"
+      },
+      "file": "model.glb"
+    }
+  ],
+  "viewer": {
+    "azimuth": 55,
+    "elevation": 14,
+    "zoom": 1.5
+  },
+  "stats": [
+    {
+      "label": {
+        "zh": "零件",
+        "en": "Parts"
+      },
+      "value": "386"
+    },
+    {
+      "label": {
+        "zh": "湿重",
+        "en": "Wet mass"
+      },
+      "value": "15,123.8 kg"
+    },
+    {
+      "label": {
+        "zh": "足垫平面以上高度",
+        "en": "Height above pad plane"
+      },
+      "value": "7.0 m"
+    },
+    {
+      "label": {
+        "zh": "对角足垫外缘跨距",
+        "en": "Pad span"
+      },
+      "value": "9.4 m"
+    },
+    {
+      "label": {
+        "zh": "高保真外观一轮耗时",
+        "en": "High-fidelity pass"
+      },
+      "value": "22.5 min"
+    }
+  ],
+  "agent": {
+    "harness": "Codex CLI + swb",
+    "model": "GPT-6.2 Astra",
+    "wall_time": {
+      "zh": "22.5 分钟（高保真外观一轮）",
+      "en": "22.5 min (high-fidelity pass)"
+    }
+  },
+  "prompts": [
+    {
+      "label": {
+        "zh": "需求：两级构型、尺寸、推进与仿真适配",
+        "en": "Requirements: stages, dimensions, propulsion, simulation"
+      },
+      "file": {
+        "zh": "prompt.zh.md",
+        "en": "prompt.en.md"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "file": "concept.jpg",
+      "caption": {
+        "zh": "swb concept gen 生成并锁定的概念靶标",
+        "en": "Concept target generated and locked with swb concept gen"
+      }
+    },
+    {
+      "file": "concept-vs-cad.jpg",
+      "caption": {
+        "zh": "概念靶标与参数化 CAD 同视角对照",
+        "en": "Concept target and parametric CAD at the same view"
+      }
+    },
+    {
+      "file": "aigc-loop-comparison.jpg",
+      "caption": {
+        "zh": "无概念闭环的 106 件简模与开启概念闭环后两条 Agent 路线的结果",
+        "en": "The 106-part model without the concept loop next to two Agent routes with it"
+      }
+    },
+    {
+      "file": "review-sheet.jpg",
+      "caption": {
+        "zh": "Cycles 影棚审阅板",
+        "en": "Cycles studio review sheet"
+      }
+    }
+  ],
+  "docs": "showcase/apollo-lm"
+}

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOAR Workbench · Robot &amp; Spacecraft CAD for Coding Agents</title>
+  <meta name="description" content="Robot &amp; spacecraft CAD workbench for Coding Agents: parametric design tree, 11 deterministic checks, 3D FEM, STEP &amp; sim export. Open source late 2026." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SOAR Workbench · Robot &amp; Spacecraft CAD for Coding Agents" />
+  <meta property="og:description" content="Robot &amp; spacecraft CAD workbench for Coding Agents: parametric design tree, 11 deterministic checks, 3D FEM, STEP &amp; sim export. Open source late 2026." />
+  <meta property="og:image" content="https://www.soar-lab.org/soar-workbench/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.soar-lab.org/soar-workbench/" />
+  <link rel="alternate" hreflang="en" href="https://www.soar-lab.org/soar-workbench/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.soar-lab.org/soar-workbench/zh/" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-lang="en" data-root="./" data-docs="./docs/en/">
+  <a class="skip-link" href="#showcase">Skip to showcase</a>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./">
+        <img src="./assets/logo.svg" alt="" width="34" height="34" />
+        <span>SOAR Workbench</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-wide" href="#showcase">Showcase</a>
+        <a class="nav-wide" href="#workflow">Workflow</a>
+        <a class="nav-wide" href="#interaction">Design changes</a>
+        <a class="nav-wide" href="#cae">CAE case</a>
+        <a class="nav-docs" href="./docs/en/">Docs</a>
+        <a href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">GitHub</a>
+        <a class="lang-switch" href="./zh/" lang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Open source · coming late 2026</p>
+          <h1>Build machinable robots and spacecraft with Coding Agents</h1>
+          <p class="hero-lead">SOAR Workbench gives Coding Agents such as Codex and Claude Code a design tree on disk, 11 deterministic checks and FEM. With an engineer pointing the way, an Agent takes a written brief to hardware that can be machined, assembled and simulated, from the swb command line or the 3D workbench in the browser.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#showcase">
+              <span>Explore the 3D showcase</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.500 10l-4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="./docs/en/">Read the docs</a>
+            <a class="btn btn-ghost" href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.700a8.300 8.300 0 0 0-2.620 16.180c.410.080.560-.180.560-.400v-1.400c-2.310.500-2.800-1.110-2.800-1.110-.380-.960-.920-1.220-.920-1.220-.750-.510.060-.500.060-.500.830.060 1.270.850 1.270.850.740 1.270 1.940.900 2.410.690.070-.540.290-.900.520-1.110-1.840-.210-3.780-.920-3.780-4.100 0-.910.320-1.650.850-2.230-.080-.210-.370-1.050.080-2.190 0 0 .700-.220 2.280.850a7.900 7.900 0 0 1 4.160 0c1.580-1.070 2.280-.850 2.280-.850.450 1.140.170 1.980.080 2.190.530.580.850 1.320.850 2.230 0 3.190-1.940 3.890-3.790 4.090.300.260.560.760.560 1.540v2.280c0 .220.150.480.570.400A8.300 8.300 0 0 0 10 1.700Z" /></svg>
+              <span>Star on GitHub</span>
+            </a>
+          </div>
+          <p class="hero-status">Source release is planned for late 2026; the documentation is already online. Star or watch the repository on GitHub to hear when it lands.</p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage" data-viewer data-entry="apollo-lm" data-tone="dark">
+            <img class="stage-poster" src="./assets/poster-apollo.png" alt="Parametric CAD model of the Apollo 11 lunar module LM-5" width="960" height="840" />
+            <button class="stage-load" type="button" hidden>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.500 6.500 10 3l6.500 3.500v7L10 17l-6.500-3.500v-7Z" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /><path d="M3.500 6.500 10 10l6.500-3.500M10 10v7" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /></svg>
+              <span>Load 3D model</span>
+            </button>
+          </div>
+          <p class="stage-caption"><b>Apollo 11 LM-5 “Eagle”</b><span>386 parts · 15,124 kg · rebuilt 1:1 from a written brief. Drag it.</span></p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="fact-strip">
+          <li><strong>386 parts</strong><span>in the Apollo 11 lunar module assembly</span></li>
+          <li><strong>22.5 min</strong><span>for the high-fidelity pass, 106 → 364 parts</span></li>
+          <li><strong>11 checks</strong><span>deterministic, on every build</span></li>
+          <li><strong>L1 → L4</strong><span>concept layout to manufacturing release</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="showcase" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Showcase</p>
+          <h2>Take the assemblies apart in your browser</h2>
+          <p>Every assembly below was built by a Coding Agent in SOAR Workbench. Orbit it, pull it apart, click a part to see where it sits in the design tree, then read the prompt the Agent was given.</p>
+        </div>
+
+        <div class="showcase" data-showcase
+          data-label-prompt="Prompt that built it"
+          data-label-reproduce="Reproduce in the docs"
+          data-label-copy="Copy"
+          data-label-copied="Copied"
+          data-label-more="Show full prompt"
+          data-label-less="Collapse"
+          data-label-load="Load 3D model"
+          data-label-by="By"
+          data-label-agent="Agent route"
+          data-slot-title="Your machine goes here"
+          data-slot-blurb="Build an assembly with swb, pass the checks, and hand the submission prompt to your Coding Agent. It packages the model and opens the PR."
+          data-slot-cta="How to submit">
+          <div class="showcase-rail" role="group" aria-label="Showcase"></div>
+          <div class="showcase-main">
+            <div class="stage stage-light showcase-stage"></div>
+            <div class="showcase-info" aria-live="polite"></div>
+          </div>
+          <noscript><p class="noscript-note">The showcase needs JavaScript; the documentation site lists every entry as well.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Full-stack workflow</p>
+          <h2>From a one-line brief to a machine you can build and simulate</h2>
+          <p>Three nested loops advance designs from L1 concept layout to L4 manufacturing release: minute-scale AIGC concepting, second-to-minute subassembly Agent iterations, and hour-to-day layered integration rounds.</p>
+        </div>
+
+        <ol class="pipeline">
+          <li><span class="step-no">01</span><h3>AIGC concept loop</h3><p>Generate concept views in minutes and compare them side by side against matching-camera CAD renders.</p><code>swb concept</code></li>
+          <li><span class="step-no">02</span><h3>Parametric design tree</h3><p>On-disk hierarchy from machine to part: one file per subassembly, one function per part, advancing across L1 to L4 maturity.</p><code>swb tree · swb stage</code></li>
+          <li><span class="step-no">03</span><h3>11 deterministic checks</h3><p>One command, swb go, builds, computes mass and centre of mass, and runs 11 checks from watertightness to exact interference, in a summary of 25 lines or fewer.</p><code>swb go</code></li>
+          <li><span class="step-no">04</span><h3>FEM and thermal checks</h3><p>Built-in static FEM on a coarse and a fine mesh, motion sweeps and a thermal network; harder load cases become calculation cards the Agent writes in the project. A result that cannot be trusted is reported as not_credible.</p><code>swb fem · swb calc</code></li>
+          <li><span class="step-no">05</span><h3>Manufacturing export</h3><p>Exports per-part STEP files, hidden-line 3-view drawings (SVG, 1:1 DXF, PDF), print-oriented STLs, and a hierarchical BOM.</p><code>swb export shop</code></li>
+          <li><span class="step-no">06</span><h3>Simulation export</h3><p>Writes an articulated package and a rigid-body package, self-checked in MuJoCo and ready for Isaac.</p><code>swb export sim</code></li>
+        </ol>
+
+        <div class="looks">
+          <div class="looks-head">
+            <h3>It has to pass the checks and look right</h3>
+            <p>An AIGC concept image sets proportions and character first. The parametric CAD is then rendered from the same camera and compared side by side, while staying inside the envelope, mass budget and interference checks.</p>
+          </div>
+          <div class="looks-grid">
+            <figure class="diptych">
+              <div class="diptych-pair">
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="./assets/apollo-concept.jpg" data-zoom-caption="Apollo 11 lunar module LM-5 · AIGC concept"><img src="./assets/apollo-concept.jpg" alt="Apollo 11 lunar module LM-5 · AIGC concept" loading="lazy" width="1200" height="800" /><span>AIGC concept</span></div>
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="./assets/apollo-cad.jpg" data-zoom-caption="Apollo 11 lunar module LM-5 · Parametric CAD render"><img src="./assets/apollo-cad.jpg" alt="Apollo 11 lunar module LM-5 · Parametric CAD render" loading="lazy" width="1200" height="900" /><span>Parametric CAD render</span></div>
+              </div>
+              <figcaption>Apollo 11 lunar module LM-5</figcaption>
+            </figure>
+            <figure class="diptych">
+              <div class="diptych-pair">
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="./assets/biped-concept.jpg" data-zoom-caption="biped25 desktop biped · AIGC concept"><img src="./assets/biped-concept.jpg" alt="biped25 desktop biped · AIGC concept" loading="lazy" width="1134" height="1200" /><span>AIGC concept</span></div>
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="./assets/biped-cad.jpg" data-zoom-caption="biped25 desktop biped · Parametric CAD render"><img src="./assets/biped-cad.jpg" alt="biped25 desktop biped · Parametric CAD render" loading="lazy" width="1200" height="900" /><span>Parametric CAD render</span></div>
+              </div>
+              <figcaption>biped25 desktop biped</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interaction" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Human in the loop</p>
+          <h2>Point at it: click a part, the Agent edits that one function</h2>
+          <p>A design change does not start by describing the whole machine again. Section, explode and measure in the 3D viewport, click the part or circle the region; the workbench maps it to one function in the source, the Agent edits only that, and the checks run again.</p>
+        </div>
+
+        <div class="interaction">
+          <ol class="steps">
+            <li><span class="step-no">1</span><div><h3>Click a part or mark a region</h3><p>Section, explode, or measure the assembly in 3D, click any part, or paint red and green region annotations directly on the viewport.</p></div></li>
+            <li><span class="step-no">2</span><div><h3>Locate the part&#x27;s source function</h3><p>With one file per subassembly and one function per part, clicking a part jumps straight to its source function for targeted Agent edits.</p></div></li>
+            <li><span class="step-no">3</span><div><h3>Re-check with swb go</h3><p>After each edit swb go rebuilds, recomputes mass and centre of mass, re-runs the 11 deterministic checks and reports only what changed since the last build.</p></div></li>
+            <li><span class="step-no">4</span><div><h3>Snapshot, compare, roll back</h3><p>Every iteration records a version snapshot so you can compare revisions and roll back non-destructively at any time.</p></div></li>
+          </ol>
+
+          <div class="interaction-visual">
+            <figure class="shot is-zoomable" role="button" tabindex="0" data-zoom-src="./assets/ui-part-source.jpg" data-zoom-caption="A part selected in the workbench: path, material and mass on the right, with its source location subsystems/camera.py:37">
+              <img src="./assets/ui-part-source.jpg" alt="A part selected in the workbench: path, material and mass on the right, with its source location subsystems/camera.py:37" loading="lazy" width="1440" height="900" />
+              <span class="zoom-pill" aria-hidden="true">Click to zoom</span>
+            </figure>
+            <div class="term" aria-label="Sketch of one design-change session">
+              <div class="term-bar"><i></i><i></i><i></i><span>One change, start to finish (illustrative)</span></div>
+              <pre><span class="t-you">you</span> “Thicken this camera shell to 2 mm.”
+<span class="t-agent">agent</span> swb where camera/camera_white_shell
+      <span class="t-dim">subsystems/camera.py:37 · build()</span>
+<span class="t-agent">agent</span> swb go
+      <span class="t-ok">build → mass card → 11 checks, summary of what changed</span>
+<span class="t-you">you</span> swb version restore v1 --dry-run</pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-link"><a href="./docs/en/guide/design-changes.html">Read the design-change guide →</a></p>
+      </div>
+    </section>
+
+    <section id="cae" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">CAE case study</p>
+          <h2>Flag the risk, settle it with FEM, redesign</h2>
+          <p>The SR-100 space robot has 930-odd parts, about 94.9 kg and 30 degrees of freedom. Looking at the viewport, an engineer flagged its reaction-wheel mount: blocked heat path, a cantilever prone to resonance, soft in torsion. The Agent wrote a 3D tetrahedral FEM for the project and redesigned the mount in a loop with the parametric CAD, adding 3.9 g to the whole robot.</p>
+        </div>
+
+        <div class="cae">
+          <div class="cae-stage">
+            <div class="stage" data-viewer data-entry="wheel-mount-cae" data-tone="dark" data-start="after">
+              <img class="stage-poster" src="./assets/poster-wheel-mount.png" alt="3D model of the SR-100 reaction-wheel mount" loading="lazy" width="960" height="720" />
+              <button class="stage-load" type="button" hidden>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.500 6.500 10 3l6.500 3.500v7L10 17l-6.500-3.500v-7Z" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /><path d="M3.500 6.500 10 10l6.500-3.500M10 10v7" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /></svg>
+                <span>Load 3D model</span>
+              </button>
+            </div>
+            <p class="stage-caption"><b>Reaction-wheel mount, before and after</b><span>Switch between before and after at top left. The main frame is shown translucent.</span></p>
+          </div>
+
+          <div class="metrics">
+            <article class="metric" data-before="20.9" data-after="128.0" data-gate="120" data-max="150">
+              <h3>First natural frequency</h3>
+              <p class="metric-values"><s>20.9</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>128.0</strong><span>Hz</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">Gate ≥ 120 Hz</p>
+              <p class="metric-note">With the mount fixed at the beam faces: above the 0–91.7 Hz rotor excitation band.</p>
+            </article>
+            <article class="metric" data-before="0.59" data-after="3.36" data-gate="2" data-max="4">
+              <h3>Safety factor at 12 g</h3>
+              <p class="metric-values"><s>0.59</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>3.36</strong><span>×</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">Gate ≥ 2.0</p>
+              <p class="metric-note">The baseline peak stress exceeded the 276 MPa yield of AL6061-T6.</p>
+            </article>
+            <article class="metric" data-before="2068" data-after="54180" data-gate="50000" data-max="62000">
+              <h3>Torsional stiffness</h3>
+              <p class="metric-values"><s>2,068</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>54,180</strong><span>N·m/rad</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">Gate ≥ 50,000 N·m/rad</p>
+              <p class="metric-note">About the spin axis, under the 0.55 N·m reaction torque.</p>
+            </article>
+            <article class="metric is-lower" data-before="101.1" data-after="21.3" data-gate="30" data-max="110">
+              <h3>Temperature rise at 20 W</h3>
+              <p class="metric-values"><s>101.1</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>21.3</strong><span>K</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">Gate ≤ 30 K</p>
+              <p class="metric-note">Contact resistance included: about 79% leaves through the crossbeam, 21% through the rails.</p>
+            </article>
+            <p class="metric-legend"><span class="key key-before"></span>Before<span class="key key-after"></span>After<span class="key key-gate"></span>Gate<em>Each value is the worst of the four wheel positions.</em></p>
+          </div>
+        </div>
+
+        <div class="cae-foot">
+          <figure class="shot shot-paper is-zoomable" role="button" tabindex="0" data-zoom-src="./assets/cae-fem-fields.jpg" data-zoom-caption="3D tetrahedral FEM fields for the Wheel X mount: stress at 12 g (top) and temperature rise at 20 W (bottom); baseline left, redesign right" data-zoom-surface="light">
+            <img src="./assets/cae-fem-fields.jpg" alt="3D tetrahedral FEM fields for the Wheel X mount: stress at 12 g (top) and temperature rise at 20 W (bottom); baseline left, redesign right" loading="lazy" width="2000" height="1471" />
+            <span class="zoom-pill" aria-hidden="true">Click to zoom</span>
+          </figure>
+          <div class="cae-honest">
+            <h3>What the gates stopped, and what is still open</h3>
+            <p>Round one, a closed box beam, scored better, but an independent blind-review Agent pointed out that no end mill can reach a sealed cavity and sent it back. Round two is an open I-beam that can be CNC-machined. Three gates remain open (local stress mesh convergence, tool-holder reach in a deep pocket, assembly path), so the workbench did not merge it automatically. With the flexibility of the main frame included, the system&#x27;s first mode drops to 53.5–65.6 Hz, back inside the excitation band: the frame is the next thing to change.</p>
+            <a class="btn btn-ghost" href="./docs/en/showcase/wheel-mount-cae.html">Read the full case →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Coming soon</p>
+          <h2>The source opens in late 2026</h2>
+          <p>Release preparation is under way; the documentation and the cases are online first. Read the guides, take the models apart, and follow the repository.</p>
+        </div>
+
+        <div class="start-grid">
+          <article class="soon-card">
+            <span class="soon-badge">Coming soon</span>
+            <h3>NJU-SOARLAB / soar-workbench</h3>
+            <p>The repository is in place; the source, benchmark projects and packages will be published there. Star or watch it and GitHub will tell you when.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.800 2.500 5.300 5.700.700-4.200 4 1.100 5.700L10 14.700l-5.100 2.800L6 11.800l-4.200-4 5.700-.700L10 1.800Z" /></svg>
+                <span>Star the repository</span>
+              </a>
+            </div>
+            <p class="soon-repo">github.com/NJU-SOARLAB/soar-workbench</p>
+          </article>
+
+          <div class="docs-directory">
+            <a class="doc-row" href="./docs/en/guide/quickstart.html"><div><strong>Quickstart</strong><span>Get oriented with the swb CLI, browser 3D workbench, and single-command swb go loop</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="./docs/en/guide/tutorial-forward-design.html"><div><strong>Forward-design tutorial</strong><span>Move from a one-line prompt and AIGC concept to an L4 manufacturing-release design tree</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="./docs/en/guide/design-changes.html"><div><strong>Design-change guide</strong><span>Click parts to jump to source functions, paint red/green viewport markup, and roll back via snapshots</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="./docs/en/guide/tutorial-cad-cae-loop.html"><div><strong>CAD-CAE co-optimisation case</strong><span>SR-100 reaction wheel bracket 3D tetrahedral FEM redesign, blind-review rejection, and open gates</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="./docs/en/showcase/"><div><strong>Showcase and reproduction prompts</strong><span>3D models, key figures and the original prompts for the Apollo 11 lunar module, biped25 and the reaction-wheel mount</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Contribute</p>
+          <h2>Put your own machine on the showcase</h2>
+          <p>The showcase is open to everyone. Hand the prompt below to your Coding Agent: it slims the model, collects your prompts and key figures, runs the validator and opens a pull request.</p>
+        </div>
+
+        <div class="contribute">
+          <ol class="steps steps-compact">
+            <li><span class="step-no">1</span><div><h3>Finish it in swb</h3><p>Your design passes swb go and build/assembly.glb exists.</p></div></li>
+            <li><span class="step-no">2</span><div><h3>Give the prompt to your Agent</h3><p>It creates showcase/entries/&lt;id&gt;/ with the model, cover, prompts and figures.</p></div></li>
+            <li><span class="step-no">3</span><div><h3>Validate and open the PR</h3><p>Once the validator passes, the PR goes to NJU-SOARLAB/soar-workbench; merging publishes it.</p></div></li>
+          </ol>
+          <div class="prompt-card" data-prompt-src="./showcase/SUBMIT_PROMPT.en.md">
+            <div class="prompt-bar">
+              <span>Submission prompt</span>
+              <button class="copy-btn" type="button" data-copy data-label-copied="Copied">Copy prompt</button>
+            </div>
+            <pre class="prompt-text" tabindex="0">Loading…</pre>
+          </div>
+        </div>
+        <p class="section-link"><a href="./docs/en/showcase/contribute.html">Submission guide and entry format →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <a href="https://www.soar-lab.org/" target="_blank" rel="noopener"><img src="./assets/institutions.png" alt="Nanjing University · SOARLAB" width="760" height="190" /></a>
+        <span>SOARLAB · School of Intelligence Science and Technology, Nanjing University</span>
+      </div>
+      <div class="footer-links">
+        <a href="./docs/en/">Docs</a>
+        <a href="./docs/en/showcase/">Showcase</a>
+        <a href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.soar-lab.org/" target="_blank" rel="noopener">SOARLAB</a>
+        <a href="./zh/" lang="zh-CN">中文</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
+    <button type="button" class="lightbox-close" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+{
+  "id": "wheel-mount-cae",
+  "title": {
+    "zh": "SR-100 动量轮支架：CAD-CAE 联合优化",
+    "en": "SR-100 reaction wheel mount: CAD-CAE co-optimization"
+  },
+  "summary": {
+    "zh": "一句审图意见触发两轮 swb run：有限元证实基线支架共振、屈服，纯 CNC 工字梁方案把基频提到 128 Hz，3 项门禁仍未收口。",
+    "en": "One review comment started two swb runs: 3D FEM confirmed the baseline mount resonates and yields; a pure-CNC I-beam design reaches 128 Hz, with three gates still open."
+  },
+  "tags": [
+    "spacecraft",
+    "cae",
+    "fem",
+    "optimization"
+  ],
+  "author": {
+    "name": "SOARLAB",
+    "url": "https://www.soar-lab.org/"
+  },
+  "date": "2026-11-27",
+  "license": "CC-BY-4.0",
+  "cover": "cover.jpg",
+  "models": [
+    {
+      "id": "before",
+      "label": {
+        "zh": "修改前",
+        "en": "Before"
+      },
+      "file": "model-before.glb"
+    },
+    {
+      "id": "after",
+      "label": {
+        "zh": "修改后",
+        "en": "After"
+      },
+      "file": "model-after.glb"
+    }
+  ],
+  "viewer": {
+    "azimuth": 215,
+    "elevation": 22,
+    "focus": [
+      "reaction_wheels"
+    ],
+    "dim": [
+      "structure"
+    ],
+    "zoom": 1.15
+  },
+  "stats": [
+    {
+      "label": {
+        "zh": "一阶基频（最差轮）",
+        "en": "First mode (worst wheel)"
+      },
+      "value": "20.9 → 128.0 Hz"
+    },
+    {
+      "label": {
+        "zh": "12g 安全系数（最差轮）",
+        "en": "12 g safety factor (worst)"
+      },
+      "value": "0.59 → 3.36"
+    },
+    {
+      "label": {
+        "zh": "扭转刚度（最差轮）",
+        "en": "Torsional stiffness (worst)"
+      },
+      "value": "2,068 → 54,180 N·m/rad"
+    },
+    {
+      "label": {
+        "zh": "20 W 温升（最差轮）",
+        "en": "20 W temperature rise (worst)"
+      },
+      "value": "101.1 → 21.3 K"
+    },
+    {
+      "label": {
+        "zh": "四套支架质量",
+        "en": "Mass of four mounts"
+      },
+      "value": "1.959 → 1.963 kg"
+    },
+    {
+      "label": {
+        "zh": "自动门禁",
+        "en": "Automated gates"
+      },
+      "value": "12 / 15"
+    }
+  ],
+  "agent": {
+    "harness": {
+      "zh": "swb run（Codex CLI 设计 + 独立审查）",
+      "en": "swb run (Codex CLI designer + independent reviewer)"
+    },
+    "model": "GPT-6.2 Astra",
+    "wall_time": {
+      "zh": "39 + 51 分钟（两次运行）",
+      "en": "39 + 51 min (two runs)"
+    }
+  },
+  "prompts": [
+    {
+      "label": {
+        "zh": "第 1 轮目标：CAE 诊断与重构",
+        "en": "Round 1 goal: CAE diagnosis and redesign"
+      },
+      "file": {
+        "zh": "prompt-round1.zh.md",
+        "en": "prompt-round1.en.md"
+      }
+    },
+    {
+      "label": {
+        "zh": "第 2 轮目标：纯 CNC 方案 A",
+        "en": "Round 2 goal: pure-CNC Option A"
+      },
+      "file": {
+        "zh": "prompt-round2.zh.md",
+        "en": "prompt-round2.en.md"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "file": "problem.jpg",
+      "caption": {
+        "zh": "问题起点：工作台三维视口里的基线支架",
+        "en": "Starting point: the baseline mount in the workbench 3D viewport"
+      }
+    },
+    {
+      "file": "bracket-3-stages.jpg",
+      "caption": {
+        "zh": "单轮支架三阶段：基线、第 1 轮闭腔箱梁、第 2 轮纯 CNC 工字梁",
+        "en": "Three stages of one mount: baseline, round-1 closed box, round-2 pure-CNC I-beam"
+      }
+    },
+    {
+      "file": "fem-fields.jpg",
+      "caption": {
+        "zh": "Wheel X 应力与温升云图，优化前后同一色标",
+        "en": "Wheel X stress and temperature fields before and after, same colour scale"
+      }
+    },
+    {
+      "file": "gate-summary.jpg",
+      "caption": {
+        "zh": "15 项门禁、接头校核与网格收敛核查",
+        "en": "15 gates, joint checks and mesh convergence"
+      }
+    }
+  ],
+  "docs": "showcase/wheel-mount-cae"
+}

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{meta.title}}" />
+  <meta property="og:description" content="{{meta.description}}" />
+  <meta property="og:image" content="https://www.soar-lab.org/soar-workbench/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.soar-lab.org/soar-workbench/{{@self}}" />
+  <link rel="alternate" hreflang="en" href="https://www.soar-lab.org/soar-workbench/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.soar-lab.org/soar-workbench/zh/" />
+  <link rel="icon" type="image/png" href="{{@root}}assets/favicon.png" />
+  <link rel="apple-touch-icon" href="{{@root}}assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="{{@root}}styles.css" />
+</head>
+<body data-lang="{{@short}}" data-root="{{@root}}" data-docs="{{@docs}}">
+  <a class="skip-link" href="#showcase">{{nav.skip}}</a>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./">
+        <img src="{{@root}}assets/logo.svg" alt="" width="34" height="34" />
+        <span>SOAR Workbench</span>
+      </a>
+      <nav class="nav-links" aria-label="{{nav.aria}}">
+        <a class="nav-wide" href="#showcase">{{nav.showcase}}</a>
+        <a class="nav-wide" href="#workflow">{{nav.workflow}}</a>
+        <a class="nav-wide" href="#interaction">{{nav.interaction}}</a>
+        <a class="nav-wide" href="#cae">{{nav.cae}}</a>
+        <a class="nav-docs" href="{{@docs}}">{{nav.docs}}</a>
+        <a href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">GitHub</a>
+        <a class="lang-switch" href="{{@alt_href}}" lang="{{@alt_lang}}">{{@alt_label}}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{{hero.eyebrow}}</p>
+          <h1>{{hero.h1}}</h1>
+          <p class="hero-lead">{{hero.lead}}</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#showcase">
+              <span>{{hero.cta_primary}}</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.500 10l-4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="{{@docs}}">{{hero.cta_secondary}}</a>
+            <a class="btn btn-ghost" href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.700a8.300 8.300 0 0 0-2.620 16.180c.410.080.560-.180.560-.400v-1.400c-2.310.500-2.800-1.110-2.800-1.110-.380-.960-.920-1.220-.920-1.220-.750-.510.060-.500.060-.500.830.060 1.270.850 1.270.850.740 1.270 1.940.900 2.410.690.070-.540.290-.900.520-1.110-1.840-.210-3.780-.920-3.780-4.100 0-.910.320-1.650.850-2.230-.080-.210-.370-1.050.080-2.190 0 0 .700-.220 2.280.850a7.900 7.900 0 0 1 4.160 0c1.580-1.070 2.280-.850 2.280-.850.450 1.140.170 1.980.080 2.190.530.580.850 1.320.850 2.230 0 3.190-1.940 3.890-3.790 4.090.300.260.560.760.560 1.540v2.280c0 .220.150.480.570.400A8.300 8.300 0 0 0 10 1.700Z" /></svg>
+              <span>{{hero.cta_github}}</span>
+            </a>
+          </div>
+          <p class="hero-status">{{hero.status}}</p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage" data-viewer data-entry="apollo-lm" data-tone="dark">
+            <img class="stage-poster" src="{{@root}}assets/poster-apollo.png" alt="{{hero.poster_alt}}" width="960" height="840" />
+            <button class="stage-load" type="button" hidden>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.500 6.500 10 3l6.500 3.500v7L10 17l-6.500-3.500v-7Z" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /><path d="M3.500 6.500 10 10l6.500-3.500M10 10v7" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /></svg>
+              <span>{{viewer.load}}</span>
+            </button>
+          </div>
+          <p class="stage-caption"><b>{{hero.caption_title}}</b><span>{{hero.caption_text}}</span></p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="fact-strip">
+          <li><strong>{{hero.facts.0.value}}</strong><span>{{hero.facts.0.label}}</span></li>
+          <li><strong>{{hero.facts.1.value}}</strong><span>{{hero.facts.1.label}}</span></li>
+          <li><strong>{{hero.facts.2.value}}</strong><span>{{hero.facts.2.label}}</span></li>
+          <li><strong>{{hero.facts.3.value}}</strong><span>{{hero.facts.3.label}}</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="showcase" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{{showcase.kicker}}</p>
+          <h2>{{showcase.h2}}</h2>
+          <p>{{showcase.lead}}</p>
+        </div>
+
+        <div class="showcase" data-showcase
+          data-label-prompt="{{showcase.prompt_label}}"
+          data-label-reproduce="{{showcase.reproduce}}"
+          data-label-copy="{{ui.copy}}"
+          data-label-copied="{{ui.copied}}"
+          data-label-more="{{ui.show_all}}"
+          data-label-less="{{ui.show_less}}"
+          data-label-load="{{viewer.load}}"
+          data-label-by="{{showcase.by}}"
+          data-label-agent="{{showcase.agent}}"
+          data-slot-title="{{showcase.slot.title}}"
+          data-slot-blurb="{{showcase.slot.blurb}}"
+          data-slot-cta="{{showcase.slot.cta}}">
+          <div class="showcase-rail" role="group" aria-label="{{showcase.kicker}}"></div>
+          <div class="showcase-main">
+            <div class="stage stage-light showcase-stage"></div>
+            <div class="showcase-info" aria-live="polite"></div>
+          </div>
+          <noscript><p class="noscript-note">{{ui.noscript}}</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{{pipeline.kicker}}</p>
+          <h2>{{pipeline.h2}}</h2>
+          <p>{{pipeline.lead}}</p>
+        </div>
+
+        <ol class="pipeline">
+          <li><span class="step-no">01</span><h3>{{pipeline.steps.0.title}}</h3><p>{{pipeline.steps.0.text}}</p><code>swb concept</code></li>
+          <li><span class="step-no">02</span><h3>{{pipeline.steps.1.title}}</h3><p>{{pipeline.steps.1.text}}</p><code>swb tree · swb stage</code></li>
+          <li><span class="step-no">03</span><h3>{{pipeline.steps.2.title}}</h3><p>{{pipeline.steps.2.text}}</p><code>swb go</code></li>
+          <li><span class="step-no">04</span><h3>{{pipeline.steps.3.title}}</h3><p>{{pipeline.steps.3.text}}</p><code>swb fem · swb calc</code></li>
+          <li><span class="step-no">05</span><h3>{{pipeline.steps.4.title}}</h3><p>{{pipeline.steps.4.text}}</p><code>swb export shop</code></li>
+          <li><span class="step-no">06</span><h3>{{pipeline.steps.5.title}}</h3><p>{{pipeline.steps.5.text}}</p><code>swb export sim</code></li>
+        </ol>
+
+        <div class="looks">
+          <div class="looks-head">
+            <h3>{{looks.h2}}</h3>
+            <p>{{looks.lead}}</p>
+          </div>
+          <div class="looks-grid">
+            <figure class="diptych">
+              <div class="diptych-pair">
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="{{@root}}assets/apollo-concept.jpg" data-zoom-caption="{{looks.apollo}} · {{looks.concept}}"><img src="{{@root}}assets/apollo-concept.jpg" alt="{{looks.apollo}} · {{looks.concept}}" loading="lazy" width="1200" height="800" /><span>{{looks.concept}}</span></div>
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="{{@root}}assets/apollo-cad.jpg" data-zoom-caption="{{looks.apollo}} · {{looks.cad}}"><img src="{{@root}}assets/apollo-cad.jpg" alt="{{looks.apollo}} · {{looks.cad}}" loading="lazy" width="1200" height="900" /><span>{{looks.cad}}</span></div>
+              </div>
+              <figcaption>{{looks.apollo}}</figcaption>
+            </figure>
+            <figure class="diptych">
+              <div class="diptych-pair">
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="{{@root}}assets/biped-concept.jpg" data-zoom-caption="{{looks.biped}} · {{looks.concept}}"><img src="{{@root}}assets/biped-concept.jpg" alt="{{looks.biped}} · {{looks.concept}}" loading="lazy" width="1134" height="1200" /><span>{{looks.concept}}</span></div>
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="{{@root}}assets/biped-cad.jpg" data-zoom-caption="{{looks.biped}} · {{looks.cad}}"><img src="{{@root}}assets/biped-cad.jpg" alt="{{looks.biped}} · {{looks.cad}}" loading="lazy" width="1200" height="900" /><span>{{looks.cad}}</span></div>
+              </div>
+              <figcaption>{{looks.biped}}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interaction" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{{interaction.kicker}}</p>
+          <h2>{{interaction.h2}}</h2>
+          <p>{{interaction.lead}}</p>
+        </div>
+
+        <div class="interaction">
+          <ol class="steps">
+            <li><span class="step-no">1</span><div><h3>{{interaction.steps.0.title}}</h3><p>{{interaction.steps.0.text}}</p></div></li>
+            <li><span class="step-no">2</span><div><h3>{{interaction.steps.1.title}}</h3><p>{{interaction.steps.1.text}}</p></div></li>
+            <li><span class="step-no">3</span><div><h3>{{interaction.steps.2.title}}</h3><p>{{interaction.steps.2.text}}</p></div></li>
+            <li><span class="step-no">4</span><div><h3>{{interaction.steps.3.title}}</h3><p>{{interaction.steps.3.text}}</p></div></li>
+          </ol>
+
+          <div class="interaction-visual">
+            <figure class="shot is-zoomable" role="button" tabindex="0" data-zoom-src="{{@root}}assets/ui-part-source.jpg" data-zoom-caption="{{interaction.shot_caption}}">
+              <img src="{{@root}}assets/ui-part-source.jpg" alt="{{interaction.shot_caption}}" loading="lazy" width="1440" height="900" />
+              <span class="zoom-pill" aria-hidden="true">{{ui.zoom}}</span>
+            </figure>
+            <div class="term" aria-label="{{interaction.term_aria}}">
+              <div class="term-bar"><i></i><i></i><i></i><span>{{interaction.term_title}}</span></div>
+              <pre><span class="t-you">{{interaction.term.you}}</span> {{interaction.term.ask}}
+<span class="t-agent">agent</span> swb where camera/camera_white_shell
+      <span class="t-dim">subsystems/camera.py:37 · build()</span>
+<span class="t-agent">agent</span> swb go
+      <span class="t-ok">{{interaction.term.checks}}</span>
+<span class="t-you">{{interaction.term.you}}</span> swb version restore v1 --dry-run</pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-link"><a href="{{@docs}}guide/design-changes.html">{{interaction.link}} →</a></p>
+      </div>
+    </section>
+
+    <section id="cae" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{{cae.kicker}}</p>
+          <h2>{{cae.h2}}</h2>
+          <p>{{cae.lead}}</p>
+        </div>
+
+        <div class="cae">
+          <div class="cae-stage">
+            <div class="stage" data-viewer data-entry="wheel-mount-cae" data-tone="dark" data-start="after">
+              <img class="stage-poster" src="{{@root}}assets/poster-wheel-mount.png" alt="{{cae.poster_alt}}" loading="lazy" width="960" height="720" />
+              <button class="stage-load" type="button" hidden>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.500 6.500 10 3l6.500 3.500v7L10 17l-6.500-3.500v-7Z" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /><path d="M3.500 6.500 10 10l6.500-3.500M10 10v7" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /></svg>
+                <span>{{viewer.load}}</span>
+              </button>
+            </div>
+            <p class="stage-caption"><b>{{cae.caption_title}}</b><span>{{cae.caption_text}}</span></p>
+          </div>
+
+          <div class="metrics">
+            <article class="metric" data-before="20.9" data-after="128.0" data-gate="120" data-max="150">
+              <h3>{{cae.metrics.0.label}}</h3>
+              <p class="metric-values"><s>20.9</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>128.0</strong><span>Hz</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">{{cae.gate}} ≥ 120 Hz</p>
+              <p class="metric-note">{{cae.metrics.0.note}}</p>
+            </article>
+            <article class="metric" data-before="0.59" data-after="3.36" data-gate="2" data-max="4">
+              <h3>{{cae.metrics.1.label}}</h3>
+              <p class="metric-values"><s>0.59</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>3.36</strong><span>×</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">{{cae.gate}} ≥ 2.0</p>
+              <p class="metric-note">{{cae.metrics.1.note}}</p>
+            </article>
+            <article class="metric" data-before="2068" data-after="54180" data-gate="50000" data-max="62000">
+              <h3>{{cae.metrics.2.label}}</h3>
+              <p class="metric-values"><s>2,068</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>54,180</strong><span>N·m/rad</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">{{cae.gate}} ≥ 50,000 N·m/rad</p>
+              <p class="metric-note">{{cae.metrics.2.note}}</p>
+            </article>
+            <article class="metric is-lower" data-before="101.1" data-after="21.3" data-gate="30" data-max="110">
+              <h3>{{cae.metrics.3.label}}</h3>
+              <p class="metric-values"><s>101.1</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>21.3</strong><span>K</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">{{cae.gate}} ≤ 30 K</p>
+              <p class="metric-note">{{cae.metrics.3.note}}</p>
+            </article>
+            <p class="metric-legend"><span class="key key-before"></span>{{cae.before_label}}<span class="key key-after"></span>{{cae.after_label}}<span class="key key-gate"></span>{{cae.gate}}<em>{{cae.scope}}</em></p>
+          </div>
+        </div>
+
+        <div class="cae-foot">
+          <figure class="shot shot-paper is-zoomable" role="button" tabindex="0" data-zoom-src="{{@root}}assets/cae-fem-fields.jpg" data-zoom-caption="{{cae.fem_caption}}" data-zoom-surface="light">
+            <img src="{{@root}}assets/cae-fem-fields.jpg" alt="{{cae.fem_caption}}" loading="lazy" width="2000" height="1471" />
+            <span class="zoom-pill" aria-hidden="true">{{ui.zoom}}</span>
+          </figure>
+          <div class="cae-honest">
+            <h3>{{cae.honesty_title}}</h3>
+            <p>{{cae.honesty}}</p>
+            <a class="btn btn-ghost" href="{{@docs}}showcase/wheel-mount-cae.html">{{cae.link}} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{{start.kicker}}</p>
+          <h2>{{start.h2}}</h2>
+          <p>{{start.lead}}</p>
+        </div>
+
+        <div class="start-grid">
+          <article class="soon-card">
+            <span class="soon-badge">{{start.badge}}</span>
+            <h3>{{start.card_title}}</h3>
+            <p>{{start.card_text}}</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.800 2.500 5.300 5.700.700-4.200 4 1.100 5.700L10 14.700l-5.100 2.800L6 11.800l-4.200-4 5.700-.700L10 1.800Z" /></svg>
+                <span>{{start.card_cta}}</span>
+              </a>
+            </div>
+            <p class="soon-repo">github.com/NJU-SOARLAB/soar-workbench</p>
+          </article>
+
+          <div class="docs-directory">
+            <a class="doc-row" href="{{@docs}}guide/quickstart.html"><div><strong>{{start.docs.0.title}}</strong><span>{{start.docs.0.sub}}</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="{{@docs}}guide/tutorial-forward-design.html"><div><strong>{{start.docs.1.title}}</strong><span>{{start.docs.1.sub}}</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="{{@docs}}guide/design-changes.html"><div><strong>{{start.docs.2.title}}</strong><span>{{start.docs.2.sub}}</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="{{@docs}}guide/tutorial-cad-cae-loop.html"><div><strong>{{start.docs.3.title}}</strong><span>{{start.docs.3.sub}}</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="{{@docs}}showcase/"><div><strong>{{start.docs.4.title}}</strong><span>{{start.docs.4.sub}}</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">{{contribute.kicker}}</p>
+          <h2>{{contribute.h2}}</h2>
+          <p>{{contribute.lead}}</p>
+        </div>
+
+        <div class="contribute">
+          <ol class="steps steps-compact">
+            <li><span class="step-no">1</span><div><h3>{{contribute.steps.0.title}}</h3><p>{{contribute.steps.0.text}}</p></div></li>
+            <li><span class="step-no">2</span><div><h3>{{contribute.steps.1.title}}</h3><p>{{contribute.steps.1.text}}</p></div></li>
+            <li><span class="step-no">3</span><div><h3>{{contribute.steps.2.title}}</h3><p>{{contribute.steps.2.text}}</p></div></li>
+          </ol>
+          <div class="prompt-card" data-prompt-src="{{@root}}showcase/SUBMIT_PROMPT.{{@short}}.md">
+            <div class="prompt-bar">
+              <span>{{contribute.prompt_title}}</span>
+              <button class="copy-btn" type="button" data-copy data-label-copied="{{ui.copied}}">{{contribute.cta}}</button>
+            </div>
+            <pre class="prompt-text" tabindex="0">{{ui.loading}}</pre>
+          </div>
+        </div>
+        <p class="section-link"><a href="{{@docs}}showcase/contribute.html">{{contribute.link}} →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <a href="https://www.soar-lab.org/" target="_blank" rel="noopener"><img src="{{@root}}assets/institutions.png" alt="Nanjing University · SOARLAB" width="760" height="190" /></a>
+        <span>{{footer.line}}</span>
+      </div>
+      <div class="footer-links">
+        <a href="{{@docs}}">{{nav.docs}}</a>
+        <a href="{{@docs}}showcase/">{{nav.showcase}}</a>
+        <a href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.soar-lab.org/" target="_blank" rel="noopener">SOARLAB</a>
+        <a href="{{@alt_href}}" lang="{{@alt_lang}}">{{@alt_label}}</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="{{ui.lightbox}}">
+    <button type="button" class="lightbox-close" aria-label="{{ui.close}}">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script type="module" src="{{@root}}app.js"></script>
+</body>
+</html>

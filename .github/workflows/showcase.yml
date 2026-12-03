@@ -1,0 +1,25 @@
+name: Showcase check
+
+on:
+  pull_request:
+    paths:
+      - "showcase/**"
+      - "web/src/**"
+      - "web/index.html"
+      - "web/zh/index.html"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate entries and the generated index
+        run: python3 showcase/tools/build_index.py --check
+      - name: Check the rendered landing pages
+        run: python3 web/build.py --check

@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "open_slots": 3,
+  "entries": [
+    {
+      "id": "apollo-lm",
+      "title": {
+        "zh": "Apollo 11 登月舱 LM-5 “Eagle” 1:1 复刻",
+        "en": "Apollo 11 Lunar Module LM-5 “Eagle”, 1:1 replica"
+      },
+      "summary": {
+        "zh": "按 NASA 公开数据 1:1 复刻的两级登月舱：386 件参数化零件、湿重 15,123.8 kg，带 DPS 双轴云台与可拆分的上升级。",
+        "en": "A two-stage lunar module rebuilt at 1:1 from public NASA data: 386 parametric parts, 15,123.8 kg wet mass, a two-axis DPS gimbal and a separable ascent stage."
+      },
+      "tags": [
+        "spacecraft",
+        "forward-design",
+        "aigc-concept"
+      ],
+      "author": {
+        "name": "SOARLAB",
+        "url": "https://www.soar-lab.org/"
+      },
+      "date": "2026-11-24",
+      "license": "CC-BY-4.0",
+      "cover": "cover.jpg",
+      "models": [
+        {
+          "id": "main",
+          "label": {
+            "zh": "整机（着陆腿展开）",
+            "en": "Full vehicle, gear deployed"
+          },
+          "file": "model.glb",
+          "glb": {
+            "triangles": 390484,
+            "parts": 386,
+            "extensions": [
+              "EXT_meshopt_compression",
+              "KHR_mesh_quantization"
+            ],
+            "up_axis": "z"
+          },
+          "bytes": 3632520
+        }
+      ],
+      "viewer": {
+        "azimuth": 55,
+        "elevation": 14,
+        "zoom": 1.5
+      },
+      "stats": [
+        {
+          "label": {
+            "zh": "零件",
+            "en": "Parts"
+          },
+          "value": "386"
+        },
+        {
+          "label": {
+            "zh": "湿重",
+            "en": "Wet mass"
+          },
+          "value": "15,123.8 kg"
+        },
+        {
+          "label": {
+            "zh": "足垫平面以上高度",
+            "en": "Height above pad plane"
+          },
+          "value": "7.0 m"
+        },
+        {
+          "label": {
+            "zh": "对角足垫外缘跨距",
+            "en": "Pad span"
+          },
+          "value": "9.4 m"
+        },
+        {
+          "label": {
+            "zh": "高保真外观一轮耗时",
+            "en": "High-fidelity pass"
+          },
+          "value": "22.5 min"
+        }
+      ],
+      "agent": {
+        "harness": "Codex CLI + swb",
+        "model": "GPT-6.2 Astra",
+        "wall_time": {
+          "zh": "22.5 分钟（高保真外观一轮）",
+          "en": "22.5 min (high-fidelity pass)"
+        }
+      },
+      "prompts": [
+        {
+          "label": {
+            "zh": "需求：两级构型、尺寸、推进与仿真适配",
+            "en": "Requirements: stages, dimensions, propulsion, simulation"
+          },
+          "file": {
+            "zh": "prompt.zh.md",
+            "en": "prompt.en.md"
+          },
+          "text": {
+            "zh": "用 SOAR Workbench（`swb`）在当前目录新建项目 `apollo_lm`，把下面四条需求登记为人提出的硬约束，先用 `swb concept gen` 生成概念图并锁定视觉靶标，再按设计树分层建模，做到 L3 高保真外观、`swb go` 检查全部通过。\n\n## 1. 两级构型与质量\n\n复刻 Apollo 11 登月舱 LM-5（Eagle）：上升级 + 下降级两级，按 1:1 真实尺寸与质量。总湿重约 15,100 kg；下降级干重约 2,030 kg、推进剂约 8,250 kg（A-50/N2O4）；上升级干重约 2,150–2,450 kg（含乘员舱，不建模宇航员）、推进剂约 2,350 kg；RCS 推进剂约 290 kg。每个数值登记来源（Apollo 11 Press Kit、LM News Reference、Apollo Operations Handbook / Mission Report），无来源的标为工程估计并给范围。\n\n## 2. 外形尺寸\n\n外形尺寸：着陆腿展开高约 7.0 m、对角足垫外缘约 9.4 m；下降级八边形主体宽约 4.2 m、高约 1.65 m；四条主着陆支柱带缓冲（可压溃蜂窝）与直径约 0.94 m 的足垫，三条足垫下有约 1.7 m 的月面接触探杆；上升级乘员舱、前舱门与对接口（顶部，用于以后与指令舱对接）。\n\n## 3. 推进\n\n推进：下降发动机 DPS 最大推力约 45.0 kN、可连续节流约 10%–60% 并可满推、比冲约 305–311 s、双轴云台约 ±6°；上升发动机 APS 约 15.6 kN 定推力、比冲约 310 s、无云台；RCS 16 台约 445 N 推力器分 4 组（四象限）装在上升级、比冲约 290 s，两级分离后由上升级继续使用。不装动量轮（LM 姿控用 RCS 与 DPS 云台配平）。\n\n## 4. 仿真适配\n\n仿真适配：导出完整物理与刚体两个版本；上升级与下降级是两个可分离的部件，由有限强度连接（分离面锁）相连，以后要能级间分离、上升级起飞；着陆腿与足垫要有碰撞体（以后接月面接触）；推进剂储罐按工质分库（下降、上升、RCS）并给出质心/惯量随消耗变化的储罐参数；适配到仿真平台的可操作航天器（系统定义、电热、环境绑定、操作配置、场景），能在月球低轨场景启动并执行着陆任务。",
+            "en": "Use SOAR Workbench (`swb`) to create a new project `apollo_lm` in the current directory. Register the four requirements below as human-issued hard constraints, generate concept images with `swb concept gen` and lock a visual target first, then model the design tree level by level until the vehicle reaches L3 high-fidelity appearance and every `swb go` check passes.\n\n## 1. Two-stage configuration and mass\n\nReplicate the Apollo 11 Lunar Module LM-5 (Eagle): two stages, ascent stage plus descent stage, at 1:1 true size and mass. Total wet mass about 15,100 kg; descent stage dry mass about 2,030 kg, propellant about 8,250 kg (A-50/N2O4); ascent stage dry mass about 2,150–2,450 kg (including the crew cabin, astronauts not modelled), propellant about 2,350 kg; RCS propellant about 290 kg. Register a source for every value (Apollo 11 Press Kit, LM News Reference, Apollo Operations Handbook / Mission Report); values without a source are marked as engineering estimates with a range.\n\n## 2. Overall dimensions\n\nOverall dimensions: height with landing gear deployed about 7.0 m, outer edges of diagonally opposite footpads about 9.4 m; octagonal descent-stage body about 4.2 m wide and 1.65 m high; four primary landing struts with shock attenuation (crushable honeycomb) and footpads about 0.94 m in diameter, with lunar-surface contact probes about 1.7 m long under three of the footpads; ascent-stage crew cabin, forward hatch and docking port (on top, for later docking with the command module).\n\n## 3. Propulsion\n\nPropulsion: descent engine DPS with about 45.0 kN maximum thrust, continuously throttleable over about 10%–60% plus full thrust, specific impulse about 305–311 s, two-axis gimbal about ±6°; ascent engine APS with about 15.6 kN fixed thrust, specific impulse about 310 s, no gimbal; RCS with 16 thrusters of about 445 N in 4 quads (one per quadrant) mounted on the ascent stage, specific impulse about 290 s, still used by the ascent stage after staging. No reaction wheels (LM attitude control uses the RCS and DPS gimbal trim).\n\n## 4. Simulation readiness\n\nSimulation readiness: export both a full-physics version and a rigid-body version; the ascent and descent stages are two separable bodies joined by a finite-strength connection (interstage lock) so that staging and ascent-stage lift-off are possible later; the landing legs and footpads need collision bodies (for lunar-surface contact later); propellant tanks are grouped by propellant and stage (descent, ascent, RCS) with tank parameters describing how the centre of mass and inertia change as propellant is consumed; adapt the vehicle as an operable spacecraft for the simulation platform (system definition, electrical and thermal models, environment bindings, operating configuration, scenario) so that it can start in a low lunar orbit scenario and fly a landing mission."
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "file": "concept.jpg",
+          "caption": {
+            "zh": "swb concept gen 生成并锁定的概念靶标",
+            "en": "Concept target generated and locked with swb concept gen"
+          }
+        },
+        {
+          "file": "concept-vs-cad.jpg",
+          "caption": {
+            "zh": "概念靶标与参数化 CAD 同视角对照",
+            "en": "Concept target and parametric CAD at the same view"
+          }
+        },
+        {
+          "file": "aigc-loop-comparison.jpg",
+          "caption": {
+            "zh": "无概念闭环的 106 件简模与开启概念闭环后两条 Agent 路线的结果",
+            "en": "The 106-part model without the concept loop next to two Agent routes with it"
+          }
+        },
+        {
+          "file": "review-sheet.jpg",
+          "caption": {
+            "zh": "Cycles 影棚审阅板",
+            "en": "Cycles studio review sheet"
+          }
+        }
+      ],
+      "docs": "showcase/apollo-lm"
+    },
+    {
+      "id": "biped25",
+      "title": {
+        "zh": "biped25 桌面舵机双足机器人",
+        "en": "biped25 desktop servo biped"
+      },
+      "summary": {
+        "zh": "26 cm、12 个总线舵机的 3D 打印双足，从概念图一夜推进到 L4 制造放行：299 件、制造包已导出。",
+        "en": "A 26 cm, 12-servo 3D-printed biped taken overnight from a concept image to L4 release for manufacture: 299 parts with an exported shop package."
+      },
+      "tags": [
+        "legged-robot",
+        "forward-design",
+        "3d-printing"
+      ],
+      "author": {
+        "name": "SOARLAB",
+        "url": "https://www.soar-lab.org/"
+      },
+      "date": "2026-11-19",
+      "license": "CC-BY-4.0",
+      "cover": "cover.jpg",
+      "models": [
+        {
+          "id": "main",
+          "label": {
+            "zh": "整机（零位）",
+            "en": "Full robot, zero pose"
+          },
+          "file": "model.glb",
+          "glb": {
+            "triangles": 144144,
+            "parts": 299,
+            "extensions": [
+              "EXT_meshopt_compression",
+              "KHR_mesh_quantization"
+            ],
+            "up_axis": "z"
+          },
+          "bytes": 2429752
+        }
+      ],
+      "viewer": {
+        "azimuth": 108,
+        "elevation": 9
+      },
+      "stats": [
+        {
+          "label": {
+            "zh": "零件",
+            "en": "Parts"
+          },
+          "value": "299"
+        },
+        {
+          "label": {
+            "zh": "质量（验收构建）",
+            "en": "Mass (accepted build)"
+          },
+          "value": "1.135 kg"
+        },
+        {
+          "label": {
+            "zh": "总高（验收构建）",
+            "en": "Height (accepted build)"
+          },
+          "value": "259.9 mm"
+        },
+        {
+          "label": {
+            "zh": "自由度",
+            "en": "Degrees of freedom"
+          },
+          "value": "12"
+        },
+        {
+          "label": {
+            "zh": "标准件",
+            "en": "Standard parts"
+          },
+          "value": "227"
+        },
+        {
+          "label": {
+            "zh": "建模 Agent 调用",
+            "en": "Modelling Agent runs"
+          },
+          "value": "16"
+        }
+      ],
+      "agent": {
+        "harness": "Codex CLI + swb",
+        "model": "GPT-6.2 Astra",
+        "wall_time": {
+          "zh": "约 4 小时（16 次调用，三个子系统并行）",
+          "en": "about 4 h (16 runs, three subsystems in parallel)"
+        }
+      },
+      "prompts": [
+        {
+          "label": {
+            "zh": "1 需求与外观方向",
+            "en": "1 Requirements and appearance"
+          },
+          "file": {
+            "zh": "prompt-1-brief.zh.md",
+            "en": "prompt-1-brief.en.md"
+          },
+          "text": {
+            "zh": "用 SOAR Workbench（`swb`）在当前目录新建项目 biped25，先用 `swb concept gen` 生成外观概念图供我选定方向，再把下面的需求登记进需求台账，按 L1–L4 分层做到 L4 制造放行。\n\n# 需求\n\n小型舵机双足机器人 biped25：总高约 25 厘米；每条腿 5 个自由度——髋滚转、髋俯仰、膝俯仰、踝俯仰、踝滚转；头颈 2 个自由度（偏航、俯仰）；共 12 个总线舵机（默认 Feetech STS3215 级）；结构件 3D 打印；躯干内装电池和主控板；头部一对小相机。外观方向 B：工程裸露风格，舵机和打印支架大部分外露，开放式腿部框架，深灰加蓝色点缀，横向方块头部带双目。\n\n# 交付\n\n我希望明天早上你把这个机械设计都完成。交付到 L4 制造放行（单件 STEP、打印 STL、BOM、紧固件清单）；不做仿真循环和力矩校核，只留接口。外购件只建准确包络和安装接口，不建内部细节。",
+            "en": "Use SOAR Workbench (`swb`) to create a new project biped25 in the current directory. First generate appearance concept images with `swb concept gen` so that I can choose a direction, then register the requirements below in the requirements ledger and take the design level by level through L1–L4 to L4 release for manufacture.\n\n# Requirements\n\nSmall servo-driven biped robot biped25: overall height about 25 cm; 5 degrees of freedom per leg — hip roll, hip pitch, knee pitch, ankle pitch, ankle roll; 2 degrees of freedom for the head and neck (yaw, pitch); 12 bus servos in total (Feetech STS3215 class by default); 3D-printed structural parts; battery and main controller board inside the torso; a pair of small cameras in the head. Appearance direction B: exposed-engineering style, servos and printed brackets mostly visible, open leg frames, dark grey with blue accents, a wide box-shaped head with stereo cameras.\n\n# Delivery\n\nI want you to have this whole mechanical design finished by tomorrow morning. Deliver up to L4 release for manufacture (per-part STEP, print STL, BOM, fastener list); no simulation loop and no torque verification, only leave the interfaces. Purchased parts get only an accurate envelope and mounting interfaces, no internal detail."
+          }
+        },
+        {
+          "label": {
+            "zh": "2 L1 布局骨架",
+            "en": "2 L1 layout skeleton"
+          },
+          "file": {
+            "zh": "prompt-2-l1.zh.md",
+            "en": "prompt-2-l1.en.md"
+          },
+          "text": {
+            "zh": "用 SOAR Workbench（`swb`）在当前 biped25 项目里做 L1 概念与布局骨架。下面先是每次任务都适用的共用规则，然后是 L1 任务书。\n\n# 共用规则\n\n### 工具\n- 反馈用 `swb -C . go`（≤25 行摘要）；看图用 `swb -C . view ...` 再读 PNG；不写手工渲染脚本，不运行 `swb render`（Blender 由组织者统一跑）。\n- 每条重计算命令前面加 `timeout <秒>`（构建 ≤ 600 s、扫掠 ≤ 900 s）。\n\n### 不得做的事\n- 只写任务书允许的文件。不改工作台源码，不改 `contract.lock.json`、`ledger/`、`requirements.md`、`references/`，不以 human 身份签任何东西，不执行 `contract approve/init`、`requirement accept`、`locks baseline`。\n- 不 git commit。不读取或打印任何 auth/.env 凭证文件。\n- 外购件（舵机、电池、主控板、相机、转接板、降压板）只建准确外形包络和安装接口（安装孔、舵盘法兰孔、输出轴位置），每个外购件 ≤ 6 个实体，不建内部细节。\n- 自制件不填 `mass_kg`；材料用 `ENGINEERING_MATERIALS` 牌号（打印件用 PETG 或 PLA 牌号，先 `grep -n \"PETG\\|PLA\" .../soar_workbench/materials.py` 查实际名字）。\n\n### 架构约定（顶层骨架 + 设计树，必须遵守）\n- 坐标：X 向前，Y 向左，Z 向上，单位 mm；原点在零位站立时两脚中点的地面上。\n- **每个舵机关节（12 个）都在骨架里是父子节点之间的关节**：`skeleton/joints.py` 定义每个关节的父 link、子 link、相对父关节坐标系的原点偏移、轴线方向、零位、限位（deg）。每个运动环节（link）是设计树的一个节点。\n- 零件在**所属 link 的局部坐标系**里建模（原点 = 该 link 的驱动关节轴心）；整机位置只由 `robot.py` 用骨架正运动学（相对坐标链）摆放。**禁止**在子装配文件里用约束或手算把可动件摆到某个姿态后输出静态形体；单文件内部只做同一刚体内零件的固连定位。\n- 一个子装配一个文件（`subsystems/<子系统>/assembly.py`），一个零件一个函数，参数显式传入。子装配之间只通过 `skeleton/interfaces.py` 里的接口或 `purchased/` 里带接口定义的外购件发生关系，不得 import 另一个子装配的几何。\n- 子装配函数返回 `list[PartSpec]`（`skeleton/spec.py`：name、link、solid（link 局部坐标）、material、kind、process、finish、mass_kg、assembly_unit、fastens、estimates、sources、color/finish 等），由 `robot.py` 统一变换并 `reg.add`。在 swb 设计树里每个 link 是子系统下的一层 `reg.assembly`（路径如 `leg_l/thigh_l/<零件>`），这样关节能按路径找到子零件。\n- 左右腿只写左腿（`subsystems/leg/assembly.py`），右腿由 `robot.py` 关于 XZ 平面镜像生成；右腿横滚关节轴取镜像（-X），使\"正角 = 向外\"两侧一致；俯仰轴两侧都是 +Y。\n- 外观基准壳面（`skeleton/appearance.py`，可跨子系统，用于和概念图对照，不参与干涉/越界检查）与各 link 的分配包络（`skeleton/envelopes.py`，简单盒/圆柱，作为骨架约束和相邻子装配的包络代理）是两样东西，分开维护。\n- 估计值/假定尺寸一律用 `estimates=[...]` 登记到零件上，不只写注释；拿不准的外购件参数标\"待确认\"。\n\n# 任务书 L1：概念与布局骨架（biped25）\n\n先读上面的共用规则，再看 `concepts/vision.png`（选定外观方向 B）。\n\n时间上限：**50 分钟**。到时没做完也要停下，在 `docs/astra_reports/L1.md` 写清做到哪里。\n\n### 对象\n小型舵机双足机器人，总高约 250 mm（验收区间 240–262）。12 个 Feetech STS3215 总线舵机：\n- 每条腿 5 个：髋滚转、髋俯仰、膝俯仰、踝俯仰、踝滚转（**没有髋偏航**）。\n- 头颈 2 个：偏航、俯仰。\n- 结构件 3D 打印（PETG，用 `reg.register_engineering_material(\"PETG\", 1270, finish=...)` 注册；颜色用 `reg.define_finish` 定义 `print_dark_grey`≈(0.16,0.17,0.19) 与 `print_blue`≈(0.10,0.30,0.85)）。躯干内装电池和主控板，头部一对小相机（横向方块头）。\n\n### 组织者给定的布局（目标值，可在 ±5 mm 内调整并说明理由）\nlink 与关节（左腿；右腿镜像；正角约定见共用规则）：\n| 关节 | 父 link → 子 link | 轴 | 原点（相对父关节，零位） | 目标限位 deg |\n|---|---|---|---|---|\n| hip_roll_l | torso → hip_l | +X | 相对整机 (0, +33, 168) | -20 … +35（正=向外） |\n| hip_pitch_l | hip_l → thigh_l | +Y | (0, 0, -24) | -90 … +30（负=抬腿向前） |\n| knee_l | thigh_l → shank_l | +Y | (0, 0, -52) | 0 … +120 |\n| ankle_pitch_l | shank_l → ankle_l | +Y | (0, 0, -52) | -60 … +60 |\n| ankle_roll_l | ankle_l → foot_l | +X | (0, 0, -23) | -30 … +30 |\n| 脚底 | foot_l | — | 踝滚转轴下 17 mm 为地面 | — |\n| neck_yaw | torso → neck | +Z | 相对整机 (0, 0, 215)，舵盘面在躯干顶面 | -90 … +90 |\n| neck_pitch | neck → head | +Y | (0, 0, +17) | -35 … +40 |\n按上表：踝滚转 17、踝俯仰 40、膝 92、髋俯仰 144、髋滚转 168（mm，离地）。\n\n舵机安放（哪个舵机的机身属于哪个 link，这是布局的核心，按此做）：\n- 髋滚转舵机：机身竖直装在躯干（link torso）下部，输出轴沿 X、舵盘朝前或朝后，机身大部分在躯干内；\n- 髋俯仰舵机：机身在 hip_l（由髋滚转舵盘驱动的 U 形支架上），输出轴沿 Y；\n- 膝舵机：机身在 thigh_l，竖直，输出轴在膝；\n- 踝俯仰舵机：机身在 shank_l，竖直，输出轴在踝；\n- 踝滚转舵机：机身在 ankle_l（踝十字块）或 foot_l，二选一，轴沿 X；\n- 颈偏航舵机：机身在躯干顶部内，输出向上；颈俯仰舵机：机身在 neck（偏航舵盘上的支架）；\n- 电池：2S 磷酸铁锂 18650 双节组（6.4 V 标称、7.3 V 满电，落在 STS3215 7.4 V 版 4–7.4 V 工作范围内；包络 38×20×68 mm，约 90 g，型号待确认），放在两髋滚转舵机之间、颈偏航舵机下方；\n- 主控：Raspberry Pi Zero 2 W（65×30 mm 板，4×M2.5 孔 58×23 mm，约 11 g；带插针高度按 12 mm 包络）+ 总线舵机转接板（包络 45×30×15，约 10 g，型号待确认）+ 5 V 降压模块（包络 25×18×8，约 5 g）；\n- 相机：双目同步 USB 相机模组（基线约 60 mm，包络 80×24×22，镜头 Ø14×6 凸出，约 30 g，型号待确认），装在头部方块里；\n- 躯干：约 100（Y）× 75（X）× 52（Z），底面约 z=163。脚：约 90×55，底板 4 mm。\n左右髋 Y 间距 66 mm 是目标；若舵机、支架加壁厚放不下，可以加大到 ≤ 76 并说明。\n\n### 要做的文件（只写这些）\n```\nrobot.py                     顶层：读骨架，正运动学摆放各 link 的 PartSpec；环境变量 BIPED25_POSE=<姿态名> 选姿态（默认 zero）；BIPED25_VARIANT=appearance 时只构建外观基准壳面\nrobot.toml                   子系统 torso、leg_l、leg_r、head_neck（删掉 base）：每个子系统的零位整机包络盒、mass_budget_kg、接口条目；[budgets] mass_kg=1.40；base_groups 指向躯干结构；[kinematics] joints 由 tools/sync_kinematics.py 从骨架生成（name/type/axis/origin_mm/child_parts=子 link 及其后代的路径通配）\nskeleton/spec.py             PartSpec 数据类\nskeleton/joints.py           关节树、相对坐标链、限位、正运动学（numpy 4×4）、姿态表 POSES：zero、squat(髋-60/膝+120/踝-60)、step_l(左髋-45/左膝+70/左踝-25)、lean_l(两髋滚转+15/两踝滚转-15 的侧移)、look(颈偏航+90 与俯仰+40)\nskeleton/envelopes.py        各 link 的分配包络（link 局部坐标）与质量预算\nskeleton/interfaces.py       IF_HIP_L / IF_HIP_R（躯干↔腿：髋滚转舵机托架与躯干底板的 4×M3 孔组）、IF_NECK（躯干↔头颈：颈偏航舵机托架的 4×M3 孔组）；舵机通用接口引用 purchased/sts3215.py\nskeleton/appearance.py       外观基准壳面（按概念图 B 的大形：方块头、带斜角的躯干壳、开放腿框、脚掌），可用简单体\npurchased/sts3215.py         STS3215 包络：机身（45.23×24.73×32，输出端竖边倒角）、上下凸台、25T 输出齿简化圆柱、下轴台 Ø6；主舵盘 Ø20×4.5、副舵盘 Ø20×3.1 作为单独零件；接口数据：输出轴位置、主/副舵盘 4×M3 PCD14 孔位、机身固定孔（图纸只给了螺钉规格没给位置的按比例估读并登记 estimates，标\"待确认\"）。局部坐标：原点在输出轴线与机身顶面交点，+Z 为输出方向，+X 指向输出端。质量 55 g（含舵盘），舵盘零件填 0.003 kg、机身 0.049 kg\npurchased/battery.py, purchased/electronics.py, purchased/camera.py   上述外购件包络与安装孔\nsubsystems/leg/assembly.py   左腿：L1 只放外购件（5 个舵机及舵盘）+ 每个 link 的结构分配包络占位（kind=\"envelope\"，质量取预算）\nsubsystems/torso/assembly.py 躯干：同上（含两个髋滚转舵机？——不，髋滚转舵机归 leg 文件，经 IF_HIP 接到躯干）\nsubsystems/head_neck/assembly.py 头颈：颈两舵机、相机、头壳和支架的包络占位\ntools/sync_kinematics.py     从骨架生成 robot.toml 的 [kinematics]\ntools/sweep.py               关节全行程自撞检查（见下）\ntools/summary.py             读 build/manifest.json：总质量、质心（零位）、总高、质心投影是否在两脚支撑多边形内及到边缘的余量、各子系统质量对预算、各 link 质量\nchecks/L1/                   本层检验证据（json + png）\ndocs/astra_reports/L1.md     你的工作汇报（做了什么、实测数字、问题、估计值清单、耗时）\n```\n注意：髋滚转舵机机身属于 link torso，但写在 leg 文件里（它通过 IF_HIP 固定到躯干），PartSpec.link 填 \"torso\"；颈偏航舵机同理写在 head_neck 文件里、link 填 \"torso\"。\n\n### tools/sweep.py 要求\n- 直接 import 骨架与各子装配的 `parts()` 函数取 link 局部几何（不读 build 产物），用骨架正运动学摆放。\n- 检查对象：不同 link 的零件两两之间（同一 link 内不查）。允许接触的对（关节处舵盘↔被驱动支架、同轴副舵盘↔支架）列在 `tools/sweep_allow.toml`，每条写理由，越少越好；包络占位与舵机之间只有设计上必须贴合的才能列。\n- 采样：每个关节单独从下限到上限、步长 ≤ 5°（其余关节零位）；相邻关节对（髋俯仰×膝、膝×踝俯仰、髋滚转×踝滚转、颈偏航×颈俯仰）10° 网格；加上 POSES 里每个姿态；两腿之间也查（lean_l、step_l 时）。\n- 判据：重叠体积 > 1 mm³ 即碰撞。可先用包围盒/包围球粗筛，再用 OCP 精算（`BRepAlgoAPI_Common` 体积或 `BRepExtrema_DistShapeShape`）。\n- 输出 `checks/<层>/sweep.json`（每个关节：声明限位、实测无碰撞区间、首个碰撞角及碰撞零件对）和一行一关节的摘要；整次运行 ≤ 15 分钟（命令行参数 `--level L1 --step 5`）。\n- 结论写清：每个关节在声明限位内是否全程无碰撞；不满足的给出实际可达区间。\n\n### L1 验收标准（全部给出实测数字）\n1. `swb -C . go` 构建通过：几何有效、零位无干涉（允许列表之外为 0）、连通性通过（腿部零件经舵盘接触连到躯干）。合同未批准导致的预算/包络判定问题照实记录，不要绕开。\n2. 总高 240–262 mm；总质量 ≤ 1.40 kg（含占位）；零位质心在两脚支撑多边形内，前后偏离脚掌中心 ≤ 10 mm。\n3. `tools/sweep.py --level L1` 跑完：12 个关节在目标限位内无碰撞，或给出实测可达区间与原因。腿部最低要求：髋滚转 ±20、髋俯仰 -80…+25、膝 0…110、踝俯仰 ±45、踝滚转 ±25；颈偏航 ±90、颈俯仰 ±30；squat 姿态无碰撞。达不到最低要求就调布局（舵机朝向、偏置、支架包络），不要只改限位。\n4. 对照图：`swb -C . view --sheet --like concepts/vision.png` 看一次选视角，然后出 1 张选定视角对照图；`BIPED25_VARIANT=appearance` 的外观壳也出 1 张同视角对照图。图存到 `checks/L1/`。\n5. 镜像右腿与左腿对称；`python tools/sync_kinematics.py` 生成的 12 个关节进 robot.toml。\n\n完成后在 `docs/astra_reports/L1.md` 写汇报（中文，先结论后依据，实测和推断分开）。",
+            "en": "Use SOAR Workbench (`swb`) to build the L1 concept and layout skeleton in the current biped25 project. First come the common rules that apply to every task, then the L1 task brief.\n\n# Common rules\n\n### Tools\n- Use `swb -C . go` for feedback (≤ 25-line summary); to look at the model use `swb -C . view ...` and read the PNG; do not write hand-made render scripts and do not run `swb render` (Blender is run centrally by the organizer).\n- Prefix every heavy command with `timeout <seconds>` (build ≤ 600 s, sweep ≤ 900 s).\n\n### Do not\n- Write only the files the task brief allows. Do not modify workbench source code, `contract.lock.json`, `ledger/`, `requirements.md` or `references/`; do not sign anything as human; do not run `contract approve/init`, `requirement accept` or `locks baseline`.\n- No git commit. Do not read or print any auth/.env credential file.\n- Purchased parts (servos, battery, controller board, camera, adapter board, buck converter) get only an accurate outer envelope and mounting interfaces (mounting holes, horn flange holes, output shaft position), at most 6 solids per purchased part, no internal detail.\n- Fabricated parts do not set `mass_kg`; materials use `ENGINEERING_MATERIALS` grades (for printed parts use the PETG or PLA grade; first run `grep -n \"PETG\\|PLA\" .../soar_workbench/materials.py` to find the actual names).\n\n### Architecture conventions (top-level skeleton + design tree, mandatory)\n- Coordinates: X forward, Y left, Z up, in mm; the origin is on the ground at the midpoint between the feet in the zero standing pose.\n- **Each of the 12 servo joints is a joint between a parent and a child node in the skeleton**: `skeleton/joints.py` defines for every joint its parent link, child link, origin offset relative to the parent joint frame, axis direction, zero position and limits (deg). Every moving segment (link) is a node of the design tree.\n- Parts are modelled in **the local frame of the link they belong to** (origin = the axis of that link's driving joint); whole-robot placement is done only by `robot.py` using skeleton forward kinematics (a relative coordinate chain). **Do not** use constraints or hand calculation inside a subassembly file to pose moving parts and output a static shape; inside one file only fix parts of the same rigid body relative to each other.\n- One subassembly per file (`subsystems/<subsystem>/assembly.py`), one function per part, parameters passed explicitly. Subassemblies relate to each other only through the interfaces in `skeleton/interfaces.py` or purchased parts with interface definitions in `purchased/`; never import another subassembly's geometry.\n- Subassembly functions return `list[PartSpec]` (`skeleton/spec.py`: name, link, solid (link-local), material, kind, process, finish, mass_kg, assembly_unit, fastens, estimates, sources, color/finish, etc.), which `robot.py` transforms and passes to `reg.add`. In the swb design tree each link is one `reg.assembly` level under its subsystem (paths like `leg_l/thigh_l/<part>`), so that joints can find their child parts by path.\n- Write only the left leg (`subsystems/leg/assembly.py`); `robot.py` generates the right leg by mirroring about the XZ plane; the right-leg roll axes are mirrored (−X) so that \"positive angle = outward\" holds on both sides; pitch axes are +Y on both sides.\n- The appearance reference shell (`skeleton/appearance.py`, may span subsystems, used to compare against the concept image, excluded from interference/out-of-bounds checks) and the per-link allocation envelopes (`skeleton/envelopes.py`, simple boxes/cylinders acting as skeleton constraints and envelope proxies for neighbouring subassemblies) are two different things and are maintained separately.\n- Estimated values and assumed dimensions are always registered on the part with `estimates=[...]`, not only in comments; uncertain purchased-part parameters are marked \"to be confirmed\".\n\n# Task brief L1: concept and layout skeleton (biped25)\n\nFirst read the common rules above, then look at `concepts/vision.png` (the chosen appearance direction B).\n\nTime limit: **50 minutes**. Stop when time is up even if unfinished, and write in `docs/astra_reports/L1.md` how far you got.\n\n### Object\nSmall servo-driven biped robot, overall height about 250 mm (acceptance range 240–262). 12 Feetech STS3215 bus servos:\n- 5 per leg: hip roll, hip pitch, knee pitch, ankle pitch, ankle roll (**no hip yaw**).\n- 2 for head and neck: yaw, pitch.\n- 3D-printed structural parts (PETG, registered with `reg.register_engineering_material(\"PETG\", 1270, finish=...)`; colours defined with `reg.define_finish` as `print_dark_grey` ≈ (0.16, 0.17, 0.19) and `print_blue` ≈ (0.10, 0.30, 0.85)). Battery and controller board inside the torso, a pair of small cameras in the head (wide box head).\n\n### Layout given by the organizer (target values, may be adjusted within ±5 mm with a stated reason)\nLinks and joints (left leg; right leg mirrored; sign convention per the common rules):\n| Joint | Parent link → child link | Axis | Origin (relative to parent joint, zero pose) | Target limits deg |\n|---|---|---|---|---|\n| hip_roll_l | torso → hip_l | +X | relative to robot (0, +33, 168) | −20 … +35 (positive = outward) |\n| hip_pitch_l | hip_l → thigh_l | +Y | (0, 0, −24) | −90 … +30 (negative = leg raised forward) |\n| knee_l | thigh_l → shank_l | +Y | (0, 0, −52) | 0 … +120 |\n| ankle_pitch_l | shank_l → ankle_l | +Y | (0, 0, −52) | −60 … +60 |\n| ankle_roll_l | ankle_l → foot_l | +X | (0, 0, −23) | −30 … +30 |\n| Sole | foot_l | — | ground is 17 mm below the ankle-roll axis | — |\n| neck_yaw | torso → neck | +Z | relative to robot (0, 0, 215), horn face on the torso top | −90 … +90 |\n| neck_pitch | neck → head | +Y | (0, 0, +17) | −35 … +40 |\nFrom the table: ankle roll 17, ankle pitch 40, knee 92, hip pitch 144, hip roll 168 (mm above ground).\n\nServo placement (which servo body belongs to which link — this is the core of the layout; follow it):\n- Hip-roll servo: body mounted vertically in the lower torso (link torso), output shaft along X, horn facing forward or backward, most of the body inside the torso;\n- Hip-pitch servo: body on hip_l (on the U-bracket driven by the hip-roll horn), output shaft along Y;\n- Knee servo: body on thigh_l, vertical, output shaft at the knee;\n- Ankle-pitch servo: body on shank_l, vertical, output shaft at the ankle;\n- Ankle-roll servo: body on ankle_l (ankle cross block) or foot_l, pick one, axis along X;\n- Neck-yaw servo: body inside the top of the torso, output upward; neck-pitch servo: body on neck (the bracket on the yaw horn);\n- Battery: 2S LiFePO4 18650 two-cell pack (6.4 V nominal, 7.3 V full, within the 4–7.4 V operating range of the 7.4 V STS3215 version; envelope 38×20×68 mm, about 90 g, model to be confirmed), placed between the two hip-roll servos and below the neck-yaw servo;\n- Controller: Raspberry Pi Zero 2 W (65×30 mm board, 4×M2.5 holes at 58×23 mm, about 11 g; envelope height 12 mm including headers) + bus-servo adapter board (envelope 45×30×15, about 10 g, model to be confirmed) + 5 V buck module (envelope 25×18×8, about 5 g);\n- Camera: synchronized stereo USB camera module (baseline about 60 mm, envelope 80×24×22, lenses Ø14×6 protruding, about 30 g, model to be confirmed), mounted in the head box;\n- Torso: about 100 (Y) × 75 (X) × 52 (Z), underside at about z = 163. Foot: about 90×55, 4 mm base plate.\nThe target left-right hip spacing in Y is 66 mm; if servos and brackets with wall thickness do not fit, it may grow to ≤ 76 with a stated reason.\n\n### Files to produce (write only these)\n```\nrobot.py                     top level: read the skeleton, place each link's PartSpecs by forward kinematics; env var BIPED25_POSE=<pose name> selects the pose (default zero); BIPED25_VARIANT=appearance builds only the appearance reference shell\nrobot.toml                   subsystems torso, leg_l, leg_r, head_neck (remove base): per-subsystem zero-pose envelope box in robot coordinates, mass_budget_kg, interface entries; [budgets] mass_kg=1.40; base_groups points to the torso structure; [kinematics] joints generated from the skeleton by tools/sync_kinematics.py (name/type/axis/origin_mm/child_parts = path wildcards of the child link and its descendants)\nskeleton/spec.py             PartSpec dataclass\nskeleton/joints.py           joint tree, relative coordinate chain, limits, forward kinematics (numpy 4×4), pose table POSES: zero, squat (hip −60/knee +120/ankle −60), step_l (left hip −45/left knee +70/left ankle −25), lean_l (lateral shift with both hip rolls +15/both ankle rolls −15), look (neck yaw +90 and pitch +40)\nskeleton/envelopes.py        per-link allocation envelopes (link-local) and mass budgets\nskeleton/interfaces.py       IF_HIP_L / IF_HIP_R (torso↔leg: 4×M3 hole pattern between the hip-roll servo bracket and the torso base plate), IF_NECK (torso↔head/neck: 4×M3 hole pattern of the neck-yaw servo bracket); generic servo interfaces reference purchased/sts3215.py\nskeleton/appearance.py       appearance reference shell (the large forms of concept B: box head, chamfered torso shell, open leg frames, feet), simple solids are fine\npurchased/sts3215.py         STS3215 envelope: body (45.23×24.73×32, vertical edges chamfered at the output end), upper and lower bosses, simplified cylinder for the 25T output spline, lower shaft boss Ø6; main horn Ø20×4.5 and idler horn Ø20×3.1 as separate parts; interface data: output shaft position, main/idler horn 4×M3 PCD14 hole positions, body mounting holes (where the drawing gives only the screw size and not the position, scale off the drawing, register as estimates and mark \"to be confirmed\"). Local frame: origin at the intersection of the output axis and the body top face, +Z is the output direction, +X points toward the output end. Mass 55 g (including horns); horn parts 0.003 kg, body 0.049 kg\npurchased/battery.py, purchased/electronics.py, purchased/camera.py   envelopes and mounting holes of the purchased parts above\nsubsystems/leg/assembly.py   left leg: at L1 only the purchased parts (5 servos and horns) + a structural allocation envelope placeholder per link (kind=\"envelope\", mass = budget)\nsubsystems/torso/assembly.py torso: same as above (including the two hip-roll servos? — no, the hip-roll servos belong to the leg file and attach to the torso through IF_HIP)\nsubsystems/head_neck/assembly.py head/neck: the two neck servos, camera, and envelope placeholders for head shell and brackets\ntools/sync_kinematics.py     generate robot.toml [kinematics] from the skeleton\ntools/sweep.py               full-range joint self-collision check (see below)\ntools/summary.py             read build/manifest.json: total mass, centre of mass (zero pose), overall height, whether the CoM projection lies inside the two-foot support polygon and the margin to its edge, per-subsystem mass vs budget, per-link mass\nchecks/L1/                   evidence for this level (json + png)\ndocs/astra_reports/L1.md     your work report (what was done, measured numbers, problems, list of estimates, time spent)\n```\nNote: the hip-roll servo body belongs to link torso but is written in the leg file (it is fixed to the torso through IF_HIP), with PartSpec.link = \"torso\"; likewise the neck-yaw servo is written in the head_neck file with link = \"torso\".\n\n### tools/sweep.py requirements\n- Import the skeleton and each subassembly's `parts()` functions directly to get link-local geometry (do not read build outputs), and place it with skeleton forward kinematics.\n- Check pairs of parts on different links (not within the same link). Pairs allowed to touch (horn ↔ driven bracket at a joint, coaxial idler horn ↔ bracket) are listed in `tools/sweep_allow.toml`, each with a reason, as few as possible; an envelope placeholder and a servo may be listed only where they must mate by design.\n- Sampling: each joint alone from lower to upper limit in steps ≤ 5° (other joints at zero); adjacent joint pairs (hip pitch × knee, knee × ankle pitch, hip roll × ankle roll, neck yaw × neck pitch) on a 10° grid; plus every pose in POSES; also check between the two legs (in lean_l and step_l).\n- Criterion: overlap volume > 1 mm³ counts as a collision. A bounding-box/bounding-sphere prefilter followed by exact OCP computation (`BRepAlgoAPI_Common` volume or `BRepExtrema_DistShapeShape`) is fine.\n- Output `checks/<level>/sweep.json` (per joint: declared limits, measured collision-free range, first collision angle and colliding part pair) and a one-line-per-joint summary; a full run ≤ 15 minutes (command-line arguments `--level L1 --step 5`).\n- State the conclusion clearly: whether each joint is collision-free over its declared range; where not, give the actual reachable range.\n\n### L1 acceptance criteria (give measured numbers for all)\n1. `swb -C . go` builds: valid geometry, no interference in the zero pose (zero outside the allow-list), connectivity passes (leg parts connect to the torso through horn contact). Record budget/envelope verdicts caused by the unapproved contract as they are; do not work around them.\n2. Overall height 240–262 mm; total mass ≤ 1.40 kg (including placeholders); zero-pose CoM inside the two-foot support polygon, fore-aft offset from the foot centre ≤ 10 mm.\n3. `tools/sweep.py --level L1` completes: the 12 joints are collision-free within their target limits, or the measured reachable ranges and reasons are given. Minimum leg requirements: hip roll ±20, hip pitch −80…+25, knee 0…110, ankle pitch ±45, ankle roll ±25; neck yaw ±90, neck pitch ±30; squat pose collision-free. If the minimum is not reached, change the layout (servo orientation, offsets, bracket envelopes), not only the limits.\n4. Comparison images: run `swb -C . view --sheet --like concepts/vision.png` once to choose a view, then produce 1 comparison image at the chosen view; also produce 1 comparison image of the `BIPED25_VARIANT=appearance` shell at the same view. Save the images in `checks/L1/`.\n5. The mirrored right leg is symmetric with the left; the 12 joints generated by `python tools/sync_kinematics.py` go into robot.toml.\n\nWhen finished, write the report in `docs/astra_reports/L1.md` (in Chinese, conclusion first then evidence, measurements kept separate from inferences)."
+          }
+        },
+        {
+          "label": {
+            "zh": "3 L1 返工意见",
+            "en": "3 L1 rework notes"
+          },
+          "file": {
+            "zh": "prompt-3-l1-rework.zh.md",
+            "en": "prompt-3-l1-rework.en.md"
+          },
+          "text": {
+            "zh": "对 L1 第 1 版的评审意见，在同一个 biped25 项目里按此返工 L1。\n\n# L1 返工意见\n\n组织者对 L1 第 1 版的评审：检查数字都通过了，但**布局在机械上不合格，留在 L1 返工**。问题与要求如下，请按此重排骨架和包络，再把 L1 的全部验收重跑一遍并覆盖 checks/L1/ 与 docs/astra_reports/L1.md（报告里加一节\"第 2 版改了什么、为什么\"）。时间上限 45 分钟。\n\n问题：\n1. 腿是\"之\"字形：髋俯仰、膝、踝俯仰机身沿 Y 错开，link 之间只有细杆，整机宽 191 mm，两脚中心在 ±64，比髋距宽很多。这样的腿受力是悬臂、扭转大，也与概念图 B（两条直腿柱、舵机串在腿线上）不符。\n2. 髋俯仰舵机挂在髋滚转外侧的单臂支架上，悬臂。\n3. 脚踝：踝滚转舵机放在脚掌后部，用一根长蓝色支架绕过去，脚掌相对踝轴严重偏后。\n\n要求（新布局）：\n- **腿线对齐**：每条腿的髋俯仰、膝、踝俯仰三个舵机机身都在同一条腿线上（Y 向居中于腿线，左右偏差 ≤ 3 mm），两脚中心 Y = ±(髋距/2)±3；整机最宽处 ≤ 150 mm；髋距回到 66–72。\n- **髋**：髋滚转舵机机身竖直装在躯干里、输出轴沿 X；髋 U 形支架两臂跨在滚转舵机前后（主舵盘 + 副舵盘双支撑），U 架底部承托**水平放置、长度沿 X** 的髋俯仰舵机（输出轴沿 Y），髋俯仰轴在髋滚转轴正下方（X 偏差 ≤ 5）。\n- **大腿/小腿**：膝舵机机身在大腿里竖直、输出在下端；踝俯仰舵机机身在小腿里竖直、输出在下端；大腿/小腿用左右两块侧板（主舵盘侧 + 副舵盘侧）形成 U 形双支撑框，而不是单杆。\n- **膝限位**：同线布局下深屈膝会让小腿舵机顶端撞到膝舵机，这是正常的几何约束。把膝目标限位改为 0…+105（最低要求 0…+100），squat 姿态改为 髋 -50 / 膝 +100 / 踝 -50；不要再靠错开舵机换取更大屈膝。可以把小腿长度 L2 调到 52–56 让间隙更大。\n- **踝**：踝十字块（ankle link）由踝俯仰主/副舵盘双支撑；踝滚转舵机机身**固定在脚掌上、居中于踝下方**（可水平放置、长度沿 Y，输出轴沿 X），踝十字块的另一对臂接踝滚转主/副舵盘。脚掌中心与踝俯仰轴在 X 上偏差 ≤ 8 mm。不要长绕行支架。\n- **lean_l 姿态**改为真正的侧移：hip_roll_l +12、hip_roll_r -12、ankle_roll_l -12、ankle_roll_r +12（两脚着地、身体向左平移），并另加 straddle 姿态（两侧 hip_roll +20、ankle_roll -20）。\n- 总高目标 250（区间 240–262，不要再顶到上限）。\n- 外观：两腿看起来是两根\"开放框架柱\"，躯干是比髋稍宽的倒角方块，头是横向方块，接近概念图 B 的比例。\n其余（文件范围、架构约定、扫掠工具、接口规则）不变。扫掠允许对仍尽量为空；如需新增必须写理由。",
+            "en": "Review of the first L1 version. Rework L1 in the same biped25 project accordingly.\n\n# L1 rework notes\n\nThe organizer's review of L1 version 1: the check numbers all pass, but **the layout is mechanically unacceptable; it stays at L1 for rework**. The problems and requirements follow. Rearrange the skeleton and envelopes accordingly, then rerun every L1 acceptance item and overwrite checks/L1/ and docs/astra_reports/L1.md (add a section to the report, \"What changed in version 2 and why\"). Time limit 45 minutes.\n\nProblems:\n1. The legs zigzag: the hip-pitch, knee and ankle-pitch servo bodies are staggered along Y with only thin rods between links. The whole robot is 191 mm wide and the feet centres sit at ±64, much wider than the hip spacing. Such a leg is loaded as a cantilever with large torsion, and it does not match concept B (two straight leg columns with the servos in line along the leg).\n2. The hip-pitch servo hangs on a single-arm bracket outboard of hip roll: a cantilever.\n3. Ankle: the ankle-roll servo sits at the back of the foot, reached by a long blue bracket that detours around; the foot is set far behind the ankle axis.\n\nRequirements (new layout):\n- **Leg line alignment**: in each leg the hip-pitch, knee and ankle-pitch servo bodies all lie on one leg line (centred on the leg line in Y, left/right deviation ≤ 3 mm); feet centres at Y = ±(hip spacing/2) ± 3; the widest point of the robot ≤ 150 mm; hip spacing back to 66–72.\n- **Hip**: the hip-roll servo body is mounted vertically inside the torso, output shaft along X; the two arms of the hip U-bracket straddle the roll servo front and back (main horn + idler horn, double support), and the bottom of the U-bracket carries the hip-pitch servo **lying horizontally with its length along X** (output shaft along Y); the hip-pitch axis is directly below the hip-roll axis (X deviation ≤ 5).\n- **Thigh/shank**: the knee servo body stands vertically in the thigh with its output at the lower end; the ankle-pitch servo body stands vertically in the shank with its output at the lower end; thigh and shank use left and right side plates (main-horn side + idler-horn side) forming a U-shaped double-support frame, not a single rod.\n- **Knee limit**: with the in-line layout, deep knee flexion makes the top of the shank servo hit the knee servo; this is a normal geometric constraint. Change the knee target limit to 0…+105 (minimum requirement 0…+100) and change the squat pose to hip −50 / knee +100 / ankle −50; do not stagger servos again to buy more knee flexion. The shank length L2 may be adjusted to 52–56 for more clearance.\n- **Ankle**: the ankle cross block (ankle link) is double-supported by the ankle-pitch main/idler horns; the ankle-roll servo body is **fixed to the foot, centred below the ankle** (may lie horizontally with its length along Y, output shaft along X), and the other pair of arms of the ankle cross block connects to the ankle-roll main/idler horns. Foot centre and ankle-pitch axis within 8 mm in X. No long detour brackets.\n- **lean_l pose** becomes a true lateral shift: hip_roll_l +12, hip_roll_r −12, ankle_roll_l −12, ankle_roll_r +12 (both feet on the ground, body shifted to the left); also add a straddle pose (hip_roll +20 and ankle_roll −20 on both sides).\n- Overall height target 250 (range 240–262; do not push to the upper limit again).\n- Appearance: the two legs read as two \"open-frame columns\", the torso is a chamfered box slightly wider than the hips, the head is a wide box, close to the proportions of concept B.\nEverything else (file scope, architecture conventions, sweep tool, interface rules) is unchanged. Keep the sweep allow-list as empty as possible; any new entry must state its reason."
+          }
+        },
+        {
+          "label": {
+            "zh": "4 L2–L4 逐层推进",
+            "en": "4 L2–L4 level by level"
+          },
+          "file": {
+            "zh": "prompt-4-l2-l4.zh.md",
+            "en": "prompt-4-l2-l4.en.md"
+          },
+          "text": {
+            "zh": "在同一个 biped25 项目里，按 L2 → L3 → L4 依次推进；每一层对三个子系统 torso、leg、head_neck 逐个执行下面的任务书（原运行中由组织者为每个子系统各开一个 Agent 会话、在独立工作副本里并行，每层结束后集成复验）。任务书里的 `<子系统>` 指当前子系统。\n\n# 任务书 L2：关键子系统（biped25）——子系统：torso、leg、head_neck 逐个执行\n\n先读共用规则、L1 任务书（了解骨架）、`docs/astra_reports/L1.md`、`checks/L1/` 摘要，以及骨架 `skeleton/*.py`、`purchased/*.py`。\n\n你在一份**独立的工作副本**里工作（当前目录），与其他子系统并行。**只允许写**：`subsystems/<子系统>/` 下的文件、`docs/astra_reports/L2_<子系统>.md`、`checks/L2/<子系统>/`。\n骨架（`skeleton/`）、`purchased/`、`robot.py`、`robot.toml`、`tools/` 和其他子系统都**只读**。确实需要改骨架（关节偏置、接口孔位、包络）时，不要自己改，在汇报里写\"骨架变更提议\"（改什么、为什么、对相邻子系统的影响），组织者统一处理。\n时间上限：**leg 50 / torso 45 / head_neck 40 分钟**。到时停下并写汇报。\n\n### 本层目标（方法文档第 3–4 层）\n把本子系统各 link 的结构分配包络占位换成真实的打印结构件（外购件已在 L1 建好，沿用）：确定关键机械方案、安装方式、连接关系和活动空间，形成能作为整体评审的设计。**本层不打每个螺孔**（安装孔只建主要的定位/承力孔组即可，紧固件留 L4），不做倒角圆角细节。\n\n外观：方向 B 工程裸露风格——舵机和打印支架大部分外露，开放式框架（侧板镂空），深灰（`print_dark_grey`）为主，蓝色（`print_blue`）点缀在 U 形支架/舵机托架上。对照 `concepts/vision.png`。\n\n### 子系统要求\n#### torso\n\n躯干（`subsystems/torso/assembly.py`，全部在 link torso）。结构：\n- **底板 / 骨盆板**（深灰，承力 ≥ 4 mm）：底面带 `IF_HIP_L`、`IF_HIP_R` 两组 4×M3 安装孔（引用骨架接口，不改），是整机连通性的根（`base_groups` 应指向它）。腿的髋滚转舵机托架从下面（或按 L1 布局）装到这里。\n- **左右侧框 / 立柱**（深灰）：连接底板与顶板，形成躯干承力框；留出腿部髋滚转舵机机身伸入躯干的空间（以 leg 的包络代理为准）。\n- **顶板**（深灰）：带 `IF_NECK` 4×M3 孔组和颈偏航舵机机身伸入的开口。\n- **电池托盘**：放 2S 18650 电池包，带魔术贴扎带槽（概念图正面腰部可见电池和扎带），电池可不拆躯干从侧面或底部抽出更好。\n- **电子板安装**：Pi Zero 2 W（4×M2.5，58×23）、舵机总线转接板、5 V 降压模块各自的立柱/卡座；概念图右侧可以看到主控板外露，可以保留侧面开窗展示主控。\n- **外壳面板**（深灰，壁厚 2–2.5）：前后面板带散热格栅（概念图正面的斜向/横向格栅），带倒角的方块大形；电源开关和充电口位置留开口（开关/接口外购件可只给包络）。\n- 线束：舵机总线从躯干分三路（左腿、右腿、头颈）出线，L2 只需留出过线孔/槽位置。\n躯干结构件质量目标 ≤ 150 g。\n\n#### leg\n\n左腿（`subsystems/leg/assembly.py`，右腿由 robot.py 镜像，不要另写）。各 link 的结构：\n- torso 上的 **髋滚转舵机托架**（蓝）：包住髋滚转舵机机身，用 `IF_HIP_L` 的 4×M3 孔组固定到躯干底板（孔组只引用接口坐标，不改它）。\n- hip_l **髋 U 形支架**（蓝）：两臂分别接髋滚转主舵盘与副舵盘，底部（或侧面）承托髋俯仰舵机机身。\n- thigh_l **大腿框架**（深灰）：左右两块镂空侧板 + 连接横梁，上端两侧分别接髋俯仰主/副舵盘，下端夹持膝舵机机身（机身托架可为蓝色）。开放式框架，镂空窗口是方向 B 的主要外观特征。\n- shank_l **小腿框架**（深灰）：同上模式，上端接膝主/副舵盘，下端夹持踝俯仰舵机机身。\n- ankle_l **踝十字支架**（蓝）：U 形接踝俯仰主/副舵盘，并承托踝滚转舵机机身（或按 L1 的布局）。\n- foot_l **脚掌**（深灰）：约 90×55 底板（≥4 mm）加周边裙边与加强筋、侧面开窗（参考概念图的带倒角脚掌），脚上 U 形支架（蓝）接踝滚转主/副舵盘。脚底四角预留防滑垫凹槽（垫子是外购件，L2 只留凹槽）。\n受力路径要能说清：地面反力 → 脚掌 → 踝滚转双支撑 → 踝十字 → 踝俯仰双支撑 → 小腿侧板 → 膝双支撑 → 大腿侧板 → 髋俯仰双支撑 → 髋 U 架 → 髋滚转双支撑 → 托架 → 躯干底板。\n单腿结构件（打印件）质量目标 ≤ 140 g。\n\n#### head_neck\n\n头颈（`subsystems/head_neck/assembly.py`）。结构：\n- link torso 上的 **颈偏航舵机托架**（蓝）：包住颈偏航舵机机身，用 `IF_NECK` 4×M3 孔组固定在躯干顶板（只引用接口）。\n- link neck **颈支架**（蓝）：装在偏航主舵盘上（偏航舵机副轴台朝下在躯干内，不需要双支撑，但主舵盘法兰要用满 4×M3），承托颈俯仰舵机机身。\n- link head **头部 U 形轭**（蓝或深灰）：两臂接颈俯仰主/副舵盘，上面承托头壳。\n- link head **头壳**（深灰）：横向方块，带倒角，参考概念图约 85–95 宽 × 30–36 高 × 38–45 深；前面板开两个镜头窗口（与双目相机包络的镜头位置一致）；侧面散热条纹；后/下面留走线口；相机模组用 2–4 个立柱或卡槽固定（按相机包络的安装孔）。\n- 头壳可分前后两半或壳+前面板，便于装相机；L2 只需形成主体与分件，不打紧固孔。\n- 视场：两镜头前方 ±35° 水平视场锥内不能被自身结构遮挡（零位下检查头壳前缘），在汇报里给出检查方法与结果。\n头颈结构件质量目标 ≤ 60 g。\n\n### 通用结构准则\n- 每个关节双支撑：舵盘侧 + 副舵盘（下轴台 Ø6）侧，U 形支架两臂分别接主舵盘（4×M3 PCD14）与副舵盘。\n- 打印件最小壁厚 2.5 mm，承力板 ≥ 3.5 mm；舵机托架内腔对舵机包络单边留 0.3 mm 间隙（托架与舵机之间就不会干涉）；舵机由托架夹持或靠机身固定孔固定（在汇报里说明选了哪种、依据）。\n- 每个零件一个函数，零件在所属 link 局部坐标里建，PartSpec.link 正确；零件命名用英文小写下划线。\n- 零件不超出该 link 在 `skeleton/envelopes.py` 的分配包络；超出时写进骨架变更提议。\n\n### 验收（全部给实测数字，证据存 `checks/L2/<子系统>/`）\n1. `swb -C . go` 通过：几何有效、零位无干涉（允许接触仅限 `tools/sweep_allow.toml` 已列或你在汇报里提议新增并说明理由的舵盘贴合面）、连通性通过。\n2. `$HOME/.local/share/uv/tools/simplecadapi/bin/python tools/sweep.py --level L2 --step 5` 跑完，本子系统涉及的关节在 L1 达到的范围内仍无碰撞（若有新增允许对，必须在汇报中列出）。如工具需要别的参数，看 `tools/sweep.py --help`。\n3. `python tools/summary.py`：本子系统质量 ≤ 预算，整机质心仍在支撑多边形内。\n4. 出 2 张图：概念图同视角对照 1 张（`swb -C . view --like concepts/vision.png --az <L1 选定> --el <L1 选定>`），本子系统局部 1 张（`--node`）。\n5. 汇报 `docs/astra_reports/L2_<子系统>.md`：方案说明（受力路径、安装方式、各关节支撑形式）、零件清单、实测数字、估计值、骨架变更提议、未解决问题、耗时。\n\n\n# 任务书 L3：机构与工艺（biped25）——子系统：torso、leg、head_neck 逐个执行\n\n先读共用规则、`docs/astra_reports/L2_<子系统>.md`、`docs/astra_reports/L2_integration.md`（若有）。在独立工作副本里工作。\n**只允许写**：`subsystems/<子系统>/`、`docs/astra_reports/L3_<子系统>.md`、`checks/L3/<子系统>/`。骨架、purchased、robot.py、robot.toml、tools、其他子系统只读；需要改它们写\"骨架/工具变更提议\"。\n时间上限：**leg 40 / torso 35 / head_neck 30 分钟**。L2 的结构成果只进不退：可以改形、加特征、拆件，不得把已建零件退回占位或删掉而不写替代关系。\n\n### 本层目标（方法文档第 5–6 层）\n1. **机械限位**：每个关节在支架上做硬限位特征（挡块/台阶），硬限位比 `skeleton/joints.py` 的软限位各多 3–5°，扫掠时硬限位处不得提前碰撞；在汇报里给出每个关节硬限位角。\n2. **走线**：舵机总线（3 芯 5264 线，线束按 Ø4 mm 计）从躯干分三路串到各舵机。每个 link 上做过线孔/线槽/扎带孔；跨关节处线从关节轴附近通过（离轴 ≤ 15 mm）并留弧形余量，在汇报中用表列出每段路径（起点、经过的特征、跨哪个关节、余量）。不需要把电缆建成实体。\n3. **装配与维护顺序**：写出本子系统的装配顺序（逐步，含每步用什么工具从哪个方向下刀），检查舵盘螺钉、托架螺钉的螺丝刀通道：沿螺钉轴线外伸 40 mm、Ø7 的圆柱内不得有本子系统其他零件（用 OCP 实算，结果写进汇报；可在 `checks/L3/<子系统>/` 放脚本输出）。\n4. **工艺**：每个自制件写 `process=\"fdm\"`、材料 PETG，给出打印摆放方向、是否需要支撑、填充率和壁数建议；单件必须能放进 256×256×256 打印平台；悬垂 > 45° 的面要么改形（加倒角/斜撑）要么在汇报里注明需支撑。打印件内圆角/倒角此层可以加（只加对受力和打印有意义的）。\n5. **公差与配合策略**：舵机腔单边 0.3 mm，舵盘止口配合 0.15 mm，M3 螺纹连接方式（热熔铜螺母 M3×5×4 或自攻）此层定下并在零件上预留对应孔径的**定位**（孔位此层定，L4 再逐个配紧固件）。\n6. **热**：舵机机身外露面积不低于 50%（开放框架），躯干内电子板有通风路径（只躯干）。\n\n### 验收（实测数字，证据存 `checks/L3/<子系统>/`）\n1. `swb -C . go` 通过（有效、零位无干涉、连通）。\n2. `tools/sweep.py --level L3 --step 5`：本子系统关节在软限位内无碰撞，硬限位在软限位外 3–5° 生效（报告每个关节首碰角与碰撞对是否就是限位块）。\n3. 螺丝刀通道检查结果、打印摆放结果（每件尺寸、方向、是否需支撑）、本子系统结构质量对 L2 的变化。\n4. 本子系统局部图 1 张 + 一张剖视或爆炸视图（`swb view` 支持什么用什么）。\n5. 汇报 `docs/astra_reports/L3_<子系统>.md`。\n\n\n# 任务书 L4：制造放行（biped25）——子系统：torso、leg、head_neck 逐个执行\n\n先读共用规则、`docs/astra_reports/L3_<子系统>.md`、`docs/astra_reports/L3_integration.md`（若有）。在独立工作副本里工作。\n**只允许写**：`subsystems/<子系统>/`、`docs/astra_reports/L4_<子系统>.md`、`checks/L4/<子系统>/`。其余只读。时间上限：**leg 35 / torso 30 / head_neck 30 分钟**。成果只进不退。\n\n### 本层目标（方法文档第 7–8 层）\n1. **每个孔、每颗紧固件**：所有连接都落到具体孔和紧固件：\n   - 舵盘→支架：主/副舵盘各 4×M3（舵盘自带 M3 螺纹），支架上 Ø3.2 通孔 + 沉头/圆柱头沉孔，螺钉长度 = 支架板厚 + 舵盘螺纹有效长 2.0–2.5 mm，不得顶到舵机机身；\n   - 舵机机身→托架：按 `purchased/sts3215.py` 的机身固定孔（待确认孔位照用并在汇报中标\"待实物核对\"），或夹持式托架的夹紧螺钉；\n   - 打印件↔打印件、打印件↔接口板：M3 或 M2 + 热熔铜螺母（按 L3 选定方式），铜螺母孔按厂家推荐孔径（M3×5×4 用 Ø4.0 深 5.5，M2×3×3.5 用 Ø3.2 深 4）；\n   - 外购电子件：Pi Zero M2.5 立柱、转接板/降压板/相机按各自孔位。\n   紧固件建成标准件实体（简化圆柱头 + 杆，**不建螺纹**），用 `kind=\"standard\"`、`assembly_unit=\"ISO4762-M3x8\"` 之类代号、`fastens=(被连接零件名,...)`，多实例用列表登记；铜螺母同样作为标准件。\n2. **工艺细节**：受力打印件的内角圆角 ≥ 1 mm（打印意义上的），孔口倒角 0.4；螺钉头沉孔深度保证外露不高于表面。\n3. **制造检查**：每个紧固件孔与对侧孔同轴（偏差 ≤ 0.1 mm），螺钉不与其他零件干涉（`swb go` 的干涉检查会查标准件），螺钉长度落在库存规格（M2: 4/5/6/8/10，M3: 5/6/8/10/12/16/20）。\n4. 不新增运动件；关节限位、走线、装配顺序保持 L3 结论，只在因开孔而改变时更新。\n\n### 验收（证据存 `checks/L4/<子系统>/`）\n1. `swb -C . go` 通过（有效、零位无干涉——包括紧固件——、连通）。\n2. `tools/sweep.py --level L4 --step 5` 本子系统关节在软限位内无碰撞。\n3. 紧固件清单表（代号、规格、数量、连接对象、长度校核），写进汇报。\n4. 汇报 `docs/astra_reports/L4_<子系统>.md`：孔/紧固件策略、清单、校核数字、待实物核对项、耗时。",
+            "en": "In the same biped25 project, advance L2 → L3 → L4 in order; at each level run the task brief below for the three subsystems torso, leg and head_neck one after another (in the original run the organizer opened one Agent session per subsystem, working in parallel in separate working copies, and integrated and re-verified at the end of each level). `<subsystem>` in the briefs means the current subsystem.\n\n# Task brief L2: key subsystems (biped25) — subsystems: torso, leg, head_neck, one after another\n\nFirst read the common rules, the L1 task brief (to understand the skeleton), `docs/astra_reports/L1.md`, the `checks/L1/` summary, and the skeleton `skeleton/*.py` and `purchased/*.py`.\n\nYou work in a **separate working copy** (the current directory), in parallel with the other subsystems. **You may only write**: files under `subsystems/<subsystem>/`, `docs/astra_reports/L2_<subsystem>.md`, and `checks/L2/<subsystem>/`.\nThe skeleton (`skeleton/`), `purchased/`, `robot.py`, `robot.toml`, `tools/` and the other subsystems are **read-only**. If the skeleton really needs to change (joint offsets, interface hole positions, envelopes), do not change it yourself; write a \"skeleton change proposal\" in the report (what to change, why, the effect on neighbouring subsystems), and the organizer handles it centrally.\nTime limit: **leg 50 / torso 45 / head_neck 40 minutes**. Stop when time is up and write the report.\n\n### Goal of this level (method document levels 3–4)\nReplace the structural allocation envelope placeholders of each link in this subsystem with real printed structural parts (the purchased parts were built at L1; reuse them): settle the key mechanical scheme, mounting method, connections and motion space, forming a design that can be reviewed as a whole. **Do not drill every screw hole at this level** (build only the main locating/load-bearing hole patterns; fasteners wait for L4), and no chamfer/fillet detail.\n\nAppearance: direction B exposed-engineering style — servos and printed brackets mostly visible, open frames (side plates with cut-outs), mainly dark grey (`print_dark_grey`) with blue (`print_blue`) accents on the U-brackets/servo brackets. Compare against `concepts/vision.png`.\n\n### Subsystem requirements\n#### torso\n\nTorso (`subsystems/torso/assembly.py`, everything on link torso). Structure:\n- **Base plate / pelvis plate** (dark grey, load-bearing ≥ 4 mm): two 4×M3 mounting hole patterns `IF_HIP_L` and `IF_HIP_R` on the underside (referenced from the skeleton interfaces, not changed); it is the root of whole-robot connectivity (`base_groups` should point to it). The legs' hip-roll servo brackets attach here from below (or per the L1 layout).\n- **Left and right side frames / posts** (dark grey): connect base plate and top plate to form the torso load frame; leave space for the legs' hip-roll servo bodies reaching into the torso (per the leg envelope proxies).\n- **Top plate** (dark grey): with the `IF_NECK` 4×M3 hole pattern and an opening for the neck-yaw servo body.\n- **Battery tray**: holds the 2S 18650 battery pack, with hook-and-loop strap slots (the battery and strap are visible at the front of the waist in the concept image); better if the battery can slide out sideways or from below without disassembling the torso.\n- **Electronics mounting**: standoffs/holders for the Pi Zero 2 W (4×M2.5, 58×23), the servo bus adapter board and the 5 V buck module; the concept image shows the controller board exposed on the right side, so a side window showing the controller may be kept.\n- **Cover panels** (dark grey, wall 2–2.5): front and rear panels with ventilation grilles (the slanted/horizontal grilles on the front of the concept image), a chamfered box form; openings for the power switch and charging port (the switch/port purchased parts may be envelopes only).\n- Wiring: the servo bus leaves the torso in three branches (left leg, right leg, head/neck); at L2 only the cable hole/slot positions need to be left.\nTorso structural part mass target ≤ 150 g.\n\n#### leg\n\nLeft leg (`subsystems/leg/assembly.py`; the right leg is mirrored by robot.py, do not write it separately). Structure per link:\n- **Hip-roll servo bracket** on torso (blue): wraps the hip-roll servo body and is fixed to the torso base plate with the 4×M3 hole pattern of `IF_HIP_L` (only reference the interface coordinates, do not change them).\n- hip_l **hip U-bracket** (blue): its two arms connect to the hip-roll main horn and idler horn respectively; its bottom (or side) carries the hip-pitch servo body.\n- thigh_l **thigh frame** (dark grey): left and right side plates with cut-outs + connecting cross members; the upper ends connect to the hip-pitch main/idler horns on each side, the lower end clamps the knee servo body (the body bracket may be blue). Open frame; the cut-out windows are the main appearance feature of direction B.\n- shank_l **shank frame** (dark grey): same pattern; the upper end connects to the knee main/idler horns, the lower end clamps the ankle-pitch servo body.\n- ankle_l **ankle cross bracket** (blue): U-shape connecting to the ankle-pitch main/idler horns, and carries the ankle-roll servo body (or per the L1 layout).\n- foot_l **foot** (dark grey): about 90×55 base plate (≥ 4 mm) with a perimeter skirt and stiffening ribs and side windows (see the chamfered foot in the concept image); a U-bracket on the foot (blue) connects to the ankle-roll main/idler horns. Recesses for anti-slip pads at the four corners of the sole (the pads are purchased parts; at L2 only the recesses).\nThe load path must be explainable: ground reaction → foot → ankle-roll double support → ankle cross → ankle-pitch double support → shank side plates → knee double support → thigh side plates → hip-pitch double support → hip U-bracket → hip-roll double support → bracket → torso base plate.\nSingle-leg structural (printed) part mass target ≤ 140 g.\n\n#### head_neck\n\nHead and neck (`subsystems/head_neck/assembly.py`). Structure:\n- **Neck-yaw servo bracket** on link torso (blue): wraps the neck-yaw servo body and is fixed to the torso top plate with the `IF_NECK` 4×M3 hole pattern (interface reference only).\n- link neck **neck bracket** (blue): mounted on the yaw main horn (the yaw servo's idler boss faces down inside the torso, so no double support is needed, but use all 4×M3 of the main horn flange); carries the neck-pitch servo body.\n- link head **head U-yoke** (blue or dark grey): its two arms connect to the neck-pitch main/idler horns; it carries the head shell on top.\n- link head **head shell** (dark grey): a wide chamfered box, about 85–95 wide × 30–36 high × 38–45 deep following the concept image; two lens windows in the front panel (matching the lens positions of the stereo camera envelope); ventilation ribs on the sides; a cable opening at the rear/bottom; the camera module held by 2–4 standoffs or slots (per the mounting holes of the camera envelope).\n- The head shell may split into front and rear halves or a shell + front panel to ease camera installation; at L2 only the main body and the split are needed, no fastener holes.\n- Field of view: nothing of the robot's own structure may obstruct the ±35° horizontal view cone in front of the two lenses (check the head shell front edge in the zero pose); give the check method and result in the report.\nHead/neck structural part mass target ≤ 60 g.\n\n### General structural rules\n- Double support at every joint: horn side + idler horn (lower shaft boss Ø6) side; the two arms of a U-bracket connect to the main horn (4×M3 PCD14) and the idler horn respectively.\n- Printed parts: minimum wall 2.5 mm, load-bearing plates ≥ 3.5 mm; servo bracket cavities leave 0.3 mm clearance per side around the servo envelope (so bracket and servo never interfere); the servo is held by a clamping bracket or by its body mounting holes (state which and why in the report).\n- One function per part, parts modelled in their link's local frame with the correct PartSpec.link; part names in lower-case English with underscores.\n- Parts stay inside the link's allocation envelope in `skeleton/envelopes.py`; if they exceed it, put it in a skeleton change proposal.\n\n### Acceptance (measured numbers for all; evidence in `checks/L2/<subsystem>/`)\n1. `swb -C . go` passes: valid geometry, no interference in the zero pose (allowed contact limited to horn mating faces already listed in `tools/sweep_allow.toml` or newly proposed in the report with a reason), connectivity passes.\n2. `$HOME/.local/share/uv/tools/simplecadapi/bin/python tools/sweep.py --level L2 --step 5` completes, and the joints of this subsystem remain collision-free over the ranges reached at L1 (any new allowed pairs must be listed in the report). If the tool needs other arguments, see `tools/sweep.py --help`.\n3. `python tools/summary.py`: this subsystem's mass ≤ budget, and the whole-robot CoM is still inside the support polygon.\n4. Two images: 1 comparison with the concept image at the same view (`swb -C . view --like concepts/vision.png --az <chosen at L1> --el <chosen at L1>`), and 1 local view of this subsystem (`--node`).\n5. Report `docs/astra_reports/L2_<subsystem>.md`: scheme description (load path, mounting method, support form of each joint), part list, measured numbers, estimates, skeleton change proposals, open issues, time spent.\n\n\n# Task brief L3: mechanism and manufacturing process (biped25) — subsystems: torso, leg, head_neck, one after another\n\nFirst read the common rules, `docs/astra_reports/L2_<subsystem>.md`, and `docs/astra_reports/L2_integration.md` (if present). Work in a separate working copy.\n**You may only write**: `subsystems/<subsystem>/`, `docs/astra_reports/L3_<subsystem>.md`, `checks/L3/<subsystem>/`. The skeleton, purchased, robot.py, robot.toml, tools and other subsystems are read-only; if they need to change, write a \"skeleton/tool change proposal\".\nTime limit: **leg 40 / torso 35 / head_neck 30 minutes**. The L2 structure may only move forward: you may reshape, add features and split parts, but must not turn built parts back into placeholders or delete them without stating what replaces them.\n\n### Goals of this level (method document levels 5–6)\n1. **Mechanical stops**: make a hard-stop feature (block/step) on the brackets of every joint; the hard stop is 3–5° beyond each soft limit in `skeleton/joints.py`, and the sweep must not collide early at the hard stop; give each joint's hard-stop angle in the report.\n2. **Cable routing**: the servo bus (3-wire 5264 cable, harness counted as Ø4 mm) leaves the torso in three branches daisy-chained to each servo. Make cable holes/slots/tie holes on every link; across joints the cable passes near the joint axis (≤ 15 mm from the axis) with an arc of slack; list every route segment in a table in the report (start, features passed, joint crossed, slack). Cables need not be modelled as solids.\n3. **Assembly and maintenance sequence**: write the assembly sequence of this subsystem (step by step, including which tool is used from which direction at each step), and check the screwdriver access for horn screws and bracket screws: a Ø7 cylinder extending 40 mm along the screw axis must contain no other part of this subsystem (compute it with OCP and put the result in the report; script output may go in `checks/L3/<subsystem>/`).\n4. **Process**: every fabricated part gets `process=\"fdm\"` and material PETG, with print orientation, whether supports are needed, and suggested infill and wall count; each part must fit a 256×256×256 build volume; faces overhanging more than 45° are either reshaped (chamfer/brace) or noted in the report as needing support. Internal fillets/chamfers on printed parts may be added at this level (only those meaningful for load or printing).\n5. **Tolerance and fit strategy**: servo cavity 0.3 mm per side, horn spigot fit 0.15 mm, and the M3 threaded connection method (M3×5×4 heat-set brass insert or self-tapping) is decided at this level, with **locating** for the matching hole diameters reserved on the parts (hole positions decided here; fasteners matched one by one at L4).\n6. **Thermal**: at least 50% of each servo body's surface exposed (open frame); a ventilation path for the electronics boards inside the torso (torso only).\n\n### Acceptance (measured numbers; evidence in `checks/L3/<subsystem>/`)\n1. `swb -C . go` passes (valid, no interference in the zero pose, connected).\n2. `tools/sweep.py --level L3 --step 5`: the joints of this subsystem are collision-free within the soft limits, and the hard stops act 3–5° beyond the soft limits (report each joint's first collision angle and whether the colliding pair is the stop block).\n3. Screwdriver-access results, print orientation results (size, orientation and support need per part), and the change in this subsystem's structural mass relative to L2.\n4. One local image of this subsystem + one section or exploded view (whatever `swb view` supports).\n5. Report `docs/astra_reports/L3_<subsystem>.md`.\n\n\n# Task brief L4: release for manufacture (biped25) — subsystems: torso, leg, head_neck, one after another\n\nFirst read the common rules, `docs/astra_reports/L3_<subsystem>.md`, and `docs/astra_reports/L3_integration.md` (if present). Work in a separate working copy.\n**You may only write**: `subsystems/<subsystem>/`, `docs/astra_reports/L4_<subsystem>.md`, `checks/L4/<subsystem>/`. Everything else is read-only. Time limit: **leg 35 / torso 30 / head_neck 30 minutes**. Results may only move forward.\n\n### Goals of this level (method document levels 7–8)\n1. **Every hole, every fastener**: every connection lands on a specific hole and fastener:\n   - Horn → bracket: 4×M3 on each of the main and idler horns (the horn carries M3 threads); Ø3.2 through holes in the bracket + countersink/counterbore; screw length = bracket plate thickness + 2.0–2.5 mm of effective horn thread, never bottoming on the servo body;\n   - Servo body → bracket: use the body mounting holes in `purchased/sts3215.py` (use the to-be-confirmed hole positions as they are and mark them \"to be checked against the physical part\" in the report), or the clamping screws of a clamping bracket;\n   - Printed part ↔ printed part, printed part ↔ interface plate: M3 or M2 + heat-set brass insert (per the method chosen at L3), insert holes per the manufacturer's recommended diameter (M3×5×4: Ø4.0, 5.5 deep; M2×3×3.5: Ø3.2, 4 deep);\n   - Purchased electronics: Pi Zero M2.5 standoffs; adapter board/buck board/camera per their own hole positions.\n   Fasteners are built as standard-part solids (simplified cylinder head + shank, **no threads**), with `kind=\"standard\"`, codes like `assembly_unit=\"ISO4762-M3x8\"`, `fastens=(names of the joined parts, ...)`, multiple instances registered as a list; brass inserts are standard parts too.\n2. **Process detail**: internal fillets ≥ 1 mm on load-bearing printed parts (in the printing sense), 0.4 chamfers at hole entries; counterbore depths keep screw heads from protruding above the surface.\n3. **Manufacturing checks**: every fastener hole coaxial with its mating hole (deviation ≤ 0.1 mm); screws do not interfere with other parts (the `swb go` interference check covers standard parts); screw lengths within stock sizes (M2: 4/5/6/8/10, M3: 5/6/8/10/12/16/20).\n4. No new moving parts; joint limits, cable routing and assembly sequence keep the L3 conclusions, updated only where new holes change them.\n\n### Acceptance (evidence in `checks/L4/<subsystem>/`)\n1. `swb -C . go` passes (valid, no interference in the zero pose — fasteners included — connected).\n2. `tools/sweep.py --level L4 --step 5`: the joints of this subsystem are collision-free within the soft limits.\n3. Fastener list table (code, size, quantity, joined parts, length check) in the report.\n4. Report `docs/astra_reports/L4_<subsystem>.md`: hole/fastener strategy, list, check numbers, items to check against physical parts, time spent."
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "file": "concept-b.jpg",
+          "caption": {
+            "zh": "选定的外观方向 B：工程裸露风格",
+            "en": "Chosen appearance direction B: exposed engineering style"
+          }
+        },
+        {
+          "file": "l1-rejected.jpg",
+          "caption": {
+            "zh": "L1 第 1 版：检查全过但腿呈“之”字形、宽 191 mm，被退回",
+            "en": "L1 version 1: all checks passed, but the zigzag legs and 191 mm width got it rejected"
+          }
+        },
+        {
+          "file": "concept-vs-l4.jpg",
+          "caption": {
+            "zh": "概念图 B 与 L4 最终构建同视角对照",
+            "en": "Concept B and the final L4 build at the same view"
+          }
+        },
+        {
+          "file": "review-sheet-l4.jpg",
+          "caption": {
+            "zh": "L4 构建九视角印相板",
+            "en": "Nine-view contact sheet of the L4 build"
+          }
+        }
+      ],
+      "docs": "showcase/biped25"
+    },
+    {
+      "id": "wheel-mount-cae",
+      "title": {
+        "zh": "SR-100 动量轮支架：CAD-CAE 联合优化",
+        "en": "SR-100 reaction wheel mount: CAD-CAE co-optimization"
+      },
+      "summary": {
+        "zh": "一句审图意见触发两轮 swb run：有限元证实基线支架共振、屈服，纯 CNC 工字梁方案把基频提到 128 Hz，3 项门禁仍未收口。",
+        "en": "One review comment started two swb runs: 3D FEM confirmed the baseline mount resonates and yields; a pure-CNC I-beam design reaches 128 Hz, with three gates still open."
+      },
+      "tags": [
+        "spacecraft",
+        "cae",
+        "fem",
+        "optimization"
+      ],
+      "author": {
+        "name": "SOARLAB",
+        "url": "https://www.soar-lab.org/"
+      },
+      "date": "2026-11-27",
+      "license": "CC-BY-4.0",
+      "cover": "cover.jpg",
+      "models": [
+        {
+          "id": "before",
+          "label": {
+            "zh": "修改前",
+            "en": "Before"
+          },
+          "file": "model-before.glb",
+          "glb": {
+            "triangles": 146366,
+            "parts": 104,
+            "extensions": [
+              "EXT_meshopt_compression",
+              "KHR_mesh_quantization"
+            ],
+            "up_axis": "z"
+          },
+          "bytes": 2383784
+        },
+        {
+          "id": "after",
+          "label": {
+            "zh": "修改后",
+            "en": "After"
+          },
+          "file": "model-after.glb",
+          "glb": {
+            "triangles": 155362,
+            "parts": 116,
+            "extensions": [
+              "EXT_meshopt_compression",
+              "KHR_mesh_quantization"
+            ],
+            "up_axis": "z"
+          },
+          "bytes": 2535844
+        }
+      ],
+      "viewer": {
+        "azimuth": 215,
+        "elevation": 22,
+        "focus": [
+          "reaction_wheels"
+        ],
+        "dim": [
+          "structure"
+        ],
+        "zoom": 1.15
+      },
+      "stats": [
+        {
+          "label": {
+            "zh": "一阶基频（最差轮）",
+            "en": "First mode (worst wheel)"
+          },
+          "value": "20.9 → 128.0 Hz"
+        },
+        {
+          "label": {
+            "zh": "12g 安全系数（最差轮）",
+            "en": "12 g safety factor (worst)"
+          },
+          "value": "0.59 → 3.36"
+        },
+        {
+          "label": {
+            "zh": "扭转刚度（最差轮）",
+            "en": "Torsional stiffness (worst)"
+          },
+          "value": "2,068 → 54,180 N·m/rad"
+        },
+        {
+          "label": {
+            "zh": "20 W 温升（最差轮）",
+            "en": "20 W temperature rise (worst)"
+          },
+          "value": "101.1 → 21.3 K"
+        },
+        {
+          "label": {
+            "zh": "四套支架质量",
+            "en": "Mass of four mounts"
+          },
+          "value": "1.959 → 1.963 kg"
+        },
+        {
+          "label": {
+            "zh": "自动门禁",
+            "en": "Automated gates"
+          },
+          "value": "12 / 15"
+        }
+      ],
+      "agent": {
+        "harness": {
+          "zh": "swb run（Codex CLI 设计 + 独立审查）",
+          "en": "swb run (Codex CLI designer + independent reviewer)"
+        },
+        "model": "GPT-6.2 Astra",
+        "wall_time": {
+          "zh": "39 + 51 分钟（两次运行）",
+          "en": "39 + 51 min (two runs)"
+        }
+      },
+      "prompts": [
+        {
+          "label": {
+            "zh": "第 1 轮目标：CAE 诊断与重构",
+            "en": "Round 1 goal: CAE diagnosis and redesign"
+          },
+          "file": {
+            "zh": "prompt-round1.zh.md",
+            "en": "prompt-round1.en.md"
+          },
+          "text": {
+            "zh": "在 SOAR Workbench（`swb`）整机项目目录里，用 `swb run start --goal \"<下面全文>\"` 启动一次自主迭代（原运行：设计与审查均为 GPT-6.2 Astra，45 分钟，最多 3 轮，1 个候选，`--adopt on_pass`），把下面的目标交给设计 Agent，由独立审查 Agent 盲审。\n\n根据用户对动量轮安装架（reaction_wheels/wheel_*/beam_carrier）的评审意见，先做真实 3D 有限元 CAE 仿真诊断，再彻底重构四组扁平动量轮的安装架结构并做改造前后 CAE 对比验证：\n\n## 用户原话与三大核心缺陷\n\n用户原话：“这个安装架结构绝对不合理，起不到传热的作用而且缺梁很容易被带着震。转动力矩传输能力也存疑，我建议做一个CAE仿真确定一下。”\n1. 传热不合理：现安装框为 182×182 敞口大空框（中间掏空 144×144）+ 两条细长悬臂斜筋，电机定子底部缺少实体导热冷板腹板与宽截面向主框架/散热路径导热的通道，无法有效导出动量轮 15~25 W 稳态发热。\n2. 缺梁易被带着震（低基频共振风险）：3.0 kg、5500 rpm（转频 91.7 Hz）高速转子仅单侧悬臂夹持在 y_crossbeam_shared 方管上，缺少与下方/外侧主框架纵梁（structure/main_frame）或前后轮之间的闭环三角拉撑/副梁，悬臂一阶模态极易落入转频激励带引发共振。\n3. 转动力矩传输能力存疑：薄单边双细筋仅抓安装框一条边并靠单根方管摩擦夹紧，承受 0.55 N·m 峰值反作用力矩与 12 g 发射过载时产生扭转/偏心弯矩与滑移风险。\n\n## 必须完成的工程与 CAE 任务\n\n1. 真实 3D 四面体有限元 CAE 仿真（环境已预装并缓存 `uv run --with gmsh --with scipy`，含 gmsh 4.15.2 与 scipy 1.18.1）：\n   - 编写可复现的 3D FEM 脚本（如 `scripts/wheel_mount_cae.py`，从 `build/parts/` 读取精确 B-Rep/STEP 实体并用 Gmsh 生成三维四面体体网格，AL6061-T6: E=68.9 GPa, ν=0.33, ρ=2700 kg/m³, k=167 W/(m·K), σ_y=276 MPa），将 2.995 kg 动量轮等效质量与转动惯量刚性耦合至 4×M5 轮座安装孔，开展四项仿真：\n     a) 模态分析：求解一阶固有频率 f_1（Hz），目标 f_1 ≥ 120 Hz（最好 ≥ 150 Hz，彻底避开 91.7 Hz 转频）；\n     b) 12 g 三轴发射过载静力分析：最大 von Mises 应力与安全系数 SF ≥ 2.0；\n     c) 0.55 N·m 峰值反作用力矩扭转分析：绕轮转轴施加 0.55 N·m 扭矩，求解扭转刚度 k_θ（N·m/rad）、转角位移（mrad）及峰值应力；\n     d) 20 W 稳态 3D 热传导分析：轮座电机安装面施加 20 W 热流，主结构安装锚点固定为等温热沉，求解导热热阻 R_th（K/W）与温升 ΔT（K）（目标 R_th ≤ 1.5 K/W，ΔT ≤ 30 K）。\n   - 先对当前基线 `beam_carrier` 跑完整 CAE 并留存基线结果；重构后再对新支架跑同口径 CAE，输出前后定量对比 JSON（如 `build/wheel_mount_cae_report.json`），并建立速算卡 `calc/wheel_mount_cae.py`（核对 CAE 报告与当前源码哈希一致后汇报指标，避免拖慢 `swb go`，且所有返回 bool/float 必须用 Python 原生 `bool(...)`/`float(...)` 避免 `np.bool_` JSON 序列化错误）。\n2. 重构动量轮安装架（仅修改 `subsystems/reaction_wheels.py`，必要时更新 `robot.toml` 替换溯源；严禁改动 `solar_panels.py`、`mli_blankets.py`、`camera_bay_tub.py`、`rear_radiator.py`、`chassis.py` 及 `flat_wheel_module.py` 飞轮惯量与四轮金字塔姿控性能）：\n   - 将敞口空框改为**带中心实心导热冷板腹板 + 放射/井字 CNC 加强筋**的一体式承载散热底板（与动量轮底壳背面贴合导热，兼顾轻量化减重槽与宽导热通道）；\n   - 将单侧双细筋悬臂重构为**宽截面闭盒/双侧加强三角支架 + 第二路径副梁/斜撑**（例如将轮座外下缘锚定/拉撑至紧邻的 `structure/main_frame` 侧边纵梁/下框安装面，或通过跨横梁前后联体鞍座+下斜撑形成多点闭环三角桁架，从根本上消除单点悬臂、提升扭转刚度、阻断摩擦滑移并提供宽截面导热桥）；\n   - 严格保持四组扁平动量轮原有 `WHEEL_LAYOUT_SPECS` 姿态与 10.72°/s 三轴机动能力，严格零干涉 `camera_bay_tub`、`recess_liner_*`、`head_fold` 186 姿态 `-50°/-90°` 折叠扫掠、`skins_enclosure`、`upper_truss`、`main_frame` 与 M5 内六角扳手通道（`wheel_bay_clearance.py`）。\n3. 严守质量预算与全部硬门：\n   - 当前整机质量 94.892 kg（预算上限 95.0 kg），原四组支架+压板+夹紧螺栓合计 1.959 kg；请通过合理的薄壁盒形/腹板筋条轻量化设计，将新四组支架+副梁总重控制在 ≤ 2.05 kg 以内，确保整机总重严格 **≤ 95.0 kg**；\n   - 最终必须通过 `swb go`（11/11 硬检查全绿、全部速算卡全绿、0 干涉、0 悬空）及 `swb mech dof`（30 驱动自由度、0 失控、0 冗余、0.0 mm 残差）。",
+            "en": "In your SOAR Workbench (`swb`) whole-vehicle project directory, start an autonomous run with `swb run start --goal \"<full text below>\"` (original run: GPT-6.2 Astra as both designer and reviewer, 45 minutes, at most 3 rounds, 1 candidate, `--adopt on_pass`). The goal below goes to the designer Agent and is blind-reviewed by an independent reviewer Agent.\n\nFollowing the user's review of the reaction wheel mounting brackets (reaction_wheels/wheel_*/beam_carrier), first run a real 3D finite-element CAE diagnosis, then fundamentally rebuild the mounting bracket structure of the four flat reaction wheels and verify it with a before/after CAE comparison:\n\n## The user's words and three core defects\n\nThe user's words: \"This mounting bracket structure is definitely unreasonable. It does nothing for heat transfer, and with beams missing it will easily get shaken along with the wheel. Its ability to transmit the rotational torque is also questionable. I suggest running a CAE simulation to settle it.\"\n1. Poor heat transfer: the current mounting frame is a 182×182 open frame (144×144 cut out of the middle) plus two long, thin cantilevered diagonal ribs. Below the motor stator there is no solid conductive cold-plate web and no wide-section conduction path to the main frame/heat rejection path, so the 15–25 W steady-state heat of the reaction wheel cannot be removed effectively.\n2. Missing beams, easily shaken (risk of low fundamental-frequency resonance): the 3.0 kg rotor spinning at 5500 rpm (spin frequency 91.7 Hz) is clamped only on one side, cantilevered from the y_crossbeam_shared square tube, with no closed triangular brace or secondary beam to the main-frame longitudinal beams below/outboard (structure/main_frame) or between the front and rear wheels; the first cantilever mode can easily fall into the spin excitation band and resonate.\n3. Questionable torque transmission: the thin single-sided pair of ribs grips only one edge of the mounting frame and relies on friction clamping on a single square tube; under the 0.55 N·m peak reaction torque and 12 g launch overload this produces torsion/eccentric bending moments and a risk of slip.\n\n## Engineering and CAE tasks that must be completed\n\n1. Real 3D tetrahedral finite-element CAE simulation (the environment is pre-installed and cached via `uv run --with gmsh --with scipy`, including gmsh 4.15.2 and scipy 1.18.1):\n   - Write a reproducible 3D FEM script (e.g. `scripts/wheel_mount_cae.py`, reading the exact B-Rep/STEP solids from `build/parts/` and generating a 3D tetrahedral volume mesh with Gmsh; AL6061-T6: E = 68.9 GPa, ν = 0.33, ρ = 2700 kg/m³, k = 167 W/(m·K), σ_y = 276 MPa), rigidly coupling the 2.995 kg equivalent mass and moment of inertia of the reaction wheel to the 4×M5 wheel-seat mounting holes, and run four analyses:\n     a) Modal analysis: solve the first natural frequency f_1 (Hz); target f_1 ≥ 120 Hz (preferably ≥ 150 Hz, well away from the 91.7 Hz spin frequency);\n     b) 12 g three-axis launch overload static analysis: maximum von Mises stress and safety factor SF ≥ 2.0;\n     c) 0.55 N·m peak reaction torque torsion analysis: apply 0.55 N·m about the wheel spin axis and solve the torsional stiffness k_θ (N·m/rad), twist angle (mrad) and peak stress;\n     d) 20 W steady-state 3D heat conduction analysis: apply a 20 W heat flux on the motor mounting face of the wheel seat, hold the main-structure mounting anchors as an isothermal heat sink, and solve the conduction thermal resistance R_th (K/W) and temperature rise ΔT (K) (targets R_th ≤ 1.5 K/W, ΔT ≤ 30 K).\n   - First run the full CAE on the current baseline `beam_carrier` and keep the baseline results; after the redesign, run the same CAE on the new bracket, output a quantitative before/after comparison JSON (e.g. `build/wheel_mount_cae_report.json`), and create a calc card `calc/wheel_mount_cae.py` (it reports the metrics after checking that the CAE report matches the current source hash, so that `swb go` is not slowed down, and every returned bool/float must use native Python `bool(...)`/`float(...)` to avoid `np.bool_` JSON serialization errors).\n2. Rebuild the reaction wheel mounting brackets (modify only `subsystems/reaction_wheels.py`, updating `robot.toml` provenance if needed; do not touch `solar_panels.py`, `mli_blankets.py`, `camera_bay_tub.py`, `rear_radiator.py`, `chassis.py`, or the flywheel inertia in `flat_wheel_module.py` and the four-wheel pyramid attitude-control performance):\n   - Turn the open frame into an integral load-bearing heat-spreading base plate **with a solid central conductive cold-plate web + radial/grid CNC stiffening ribs** (in conductive contact with the back of the reaction wheel housing, combining lightening pockets with wide conduction paths);\n   - Rebuild the single-sided thin-rib cantilever into a **wide-section closed box / double-sided stiffened triangular bracket + a second-path secondary beam/diagonal brace** (for example, anchor/brace the lower outer edge of the wheel seat to the adjacent side longitudinal beam/lower frame mounting face of `structure/main_frame`, or form a multi-point closed triangular truss with a front/rear combined saddle across the crossbeam plus lower diagonal braces), eliminating the single-point cantilever at its root, raising torsional stiffness, preventing friction slip and providing a wide-section thermal bridge;\n   - Strictly keep the original `WHEEL_LAYOUT_SPECS` orientation of the four flat reaction wheels and the 10.72°/s three-axis slew capability, with strictly zero interference with `camera_bay_tub`, `recess_liner_*`, the `-50°/-90°` folding sweep of the 186 `head_fold` poses, `skins_enclosure`, `upper_truss`, `main_frame` and the M5 hex-key access channels (`wheel_bay_clearance.py`).\n3. Hold the mass budget and all hard gates:\n   - The current whole-vehicle mass is 94.892 kg (budget limit 95.0 kg) and the original four brackets + clamp plates + clamp bolts total 1.959 kg; with sensible thin-wall box/web-and-rib lightweight design, keep the new four brackets + secondary beams at ≤ 2.05 kg in total so that the whole vehicle stays strictly **≤ 95.0 kg**;\n   - The final result must pass `swb go` (11/11 hard checks green, all calc cards green, 0 interference, 0 floating parts) and `swb mech dof` (30 driven degrees of freedom, 0 uncontrolled, 0 redundant, 0.0 mm residual)."
+          }
+        },
+        {
+          "label": {
+            "zh": "第 2 轮目标：纯 CNC 方案 A",
+            "en": "Round 2 goal: pure-CNC Option A"
+          },
+          "file": {
+            "zh": "prompt-round2.zh.md",
+            "en": "prompt-round2.en.md"
+          },
+          "text": {
+            "zh": "在同一个 SOAR Workbench（`swb`）项目里，用 `swb run start --goal \"<下面全文>\"` 启动第二次自主迭代（原运行：设计与审查均为 GPT-6.2 Astra，60 分钟，最多 2 轮，1 个候选，`--adopt on_pass`）。第一轮之后，用户选定了方案 A（纯 CNC 加工）。\n\n在第一轮基础上，完成 SR-100 四个动量轮安装支架（`subsystems/reaction_wheels.py`）的可 CNC 加工重构与完整 3D FEM CAE 验证，并在用户批准的**方案 A（纯 CNC 可加工）**下关闭全部审查意见。\n\n### 快速起步参考（复用你自己第一轮的成果！）\n检查并改造你第一轮的产物，不要从零重写 FEM 求解器。\nFEM 的 Python 环境 `uv run --with gmsh --with scipy`（`gmsh 4.15.2`、`scipy 1.18.1`）已在本地缓存。\n\n### 必须满足的要求（方案 A：纯 CNC 可加工）\n1. **100% 纯 CNC 可加工几何（不得有封闭/困住的内腔）**：\n   - 消除单体 `process=\"cnc\"` 零件内部所有密封/封闭的空心内腔（第一轮的空心箱形主干 `bridge(0) - bridge(4.8)` 与空心斜撑 `diagonal(0) - diagonal(1.8)` 无法 CNC 铣削）。\n   - 用真正可三轴/五轴 CNC 加工的**敞开型腔加筋 / 工字梁 / H 型梁 / C 型槽 / U 型槽铣削截面**（立铣刀可从外表面进入敞开型腔）重新设计支架主干与外侧斜撑，或者采用干净的**螺栓连接两件式 CNC 组件**（CNC 主冷板/支架 + 螺栓连接的独立 CNC 斜撑）。结构壁厚/筋厚保持可加工且稳健（可行处 `>= 2.5 mm`）。\n2. **可靠的双螺栓纵梁夹具 + 经验证的扳手通道**：\n   - 用**正规的螺栓压板 / 双螺栓纵梁鞍座（两颗 M5 螺栓配压板/夹爪）**取代第一轮底部单颗 M5x10 顶丝钩，夹住 30 mm 的 `structure/main_frame` 纵向侧梁，不切入现有主框架管材，也不与相邻子系统干涉。\n   - 验证所有安装与夹紧紧固件的工具/扳手间隙（不得有被挡住的螺钉头）。\n3. **真实的 3D FEM CAE 与收敛（`calc/fem/wheel_mount.py` + `calc/wheel_mount_cae.py`）**：\n   - 从 `build/manifest.json` 读取精确的动量轮质量（约 3.006 kg，不要硬编码 2.995 kg）。\n   - 保留覆盖全部 4 个轮（X、Y、Z、D）的真实 3D 四面体 Gmsh + SciPy 稀疏 FEM，同时给出基线对比（`v0022`）与最终重构后的验证：\n     - **模态**：全部 4 个轮的一阶固有频率 `f1 >= 120 Hz`（远离 `0-91.7 Hz` 转速频带）。\n     - **12g 三轴发射过载**：**全部 4 个轮**的 von Mises 安全系数 `SF >= 2.0`（AL6061-T6 `sigma_y = 276 MPa` 时 `sigma_vM <= 138 MPa`）。\n     - **0.55 N·m 峰值反作用力矩**：扭转刚度 `k_theta >= 50,000 N·m/rad`，转角很小，应力很低。\n     - **含接触热阻的 20 W 稳态导热**：在轮—支架、支架—Y 梁 / 侧梁界面计入真实的螺栓连接界面热导/热阻（在报告中明确写出），并且全部 4 个轮仍满足 `DeltaT <= 30 K`（`R_th <= 1.5 K/W`）。\n   - **锚点诊断与网格收敛**：\n     - 报告每个锚点的反力/反力矩（Y 梁 vs 侧梁夹具），并做明确的**螺栓预紧 / 抗滑安全系数校核**（`SF_slip >= 1.5`）。\n     - 报告每个锚点的**分热百分比**（Y 梁 vs 侧梁）。\n     - 在最差轮位上做**网格加密收敛研究**（关键筋/凸台处粗网格 vs 细四面体网格），证明应力与 `f1` 收敛，并确认加密网格上 `SF >= 2.0`。\n4. **最终验证与零过期哈希（关键）**：\n   - 任何最后时刻的几何修改之后，都必须重跑 `swb build`、`swb check` 和 `swb calc`！\n   - 最终的 `build/wheel_mount_cae_report.json` 必须与最终构建的 B-Rep 几何哈希完全一致。\n   - 必须全部通过的硬门禁：\n     - 整机质量 `<= 95.0 kg`（目标 `<= 94.9 kg`）；\n     - `11/11` 静态/检查门禁通过（`0` 干涉、`0` 悬空件、`30` 个驱动自由度完好，相机舱 / 186 姿态 FCL 扫掠 / 后散热器 / MLI 零回归）；\n     - `5/5` 速算卡通过（`attitude_4wheel`、`orbit_rcs`、`power_budget`、`thermal_budget`、`wheel_mount_cae`）。",
+            "en": "In the same SOAR Workbench (`swb`) project, start a second autonomous run with `swb run start --goal \"<full text below>\"` (original run: GPT-6.2 Astra as both designer and reviewer, 60 minutes, at most 2 rounds, 1 candidate, `--adopt on_pass`). The user had chosen Option A (pure CNC machining) after the first round.\n\nComplete the CNC-machinable redesign and full 3D FEM CAE verification of SR-100's 4 reaction wheel mounting brackets (`subsystems/reaction_wheels.py`), building directly on Round 1 and closing all Reviewer findings under User-approved **Option A (Pure CNC Machinable)**.\n\n### Fast-Start Reference (Reuse Your Own Round 1 Work!)\nInspect and adapt your Round 1 artifacts instead of rewriting the FEM solver from scratch.\nThe FEM Python environment `uv run --with gmsh --with scipy` (`gmsh 4.15.2`, `scipy 1.18.1`) is already cached locally.\n\n### Mandatory Requirements (Option A — Pure CNC Machinable)\n1. **100% Pure CNC-Machinable Geometry (NO Closed/Trapped Internal Cavities)**:\n   - Eliminate ALL sealed/closed hollow internal cavities inside monolithic `process=\"cnc\"` parts (Round 1's hollow box trunk `bridge(0) - bridge(4.8)` and hollow strut `diagonal(0) - diagonal(1.8)` cannot be CNC milled).\n   - Redesign the carrier trunk and outer diagonal brace using genuinely 3-axis/5-axis CNC-machinable **open-pocket ribbed / I-beam / H-beam / C-channel / U-channel milled cross-sections** (open pockets accessible by endmills from exterior faces), OR a clean **bolted 2-piece CNC assembly** (CNC main coldplate/carrier + bolted separate CNC diagonal strut). Keep structural wall/rib thicknesses machinable and robust (`>= 2.5 mm` where practical).\n2. **Reliable Dual-Bolt Side-Rail Clamp + Verified Wrench Access**:\n   - Replace Round 1's single bottom M5x10 set-screw hook with a **proper bolted clamp plate / dual-bolt rail saddle (two M5 bolts with clamp plate / jaw)** gripping the 30 mm `structure/main_frame` longitudinal side rail without cutting into existing main frame tubes or interfering with adjacent subsystems.\n   - Verify tool/wrench clearance for all mounting & clamp fasteners (no blocked screw heads).\n3. **Realistic 3D FEM CAE & Convergence (`calc/fem/wheel_mount.py` + `calc/wheel_mount_cae.py`)**:\n   - Read exact reaction wheel mass from `build/manifest.json` (~3.006 kg, not hardcoded 2.995 kg).\n   - Keep the real 3D tetrahedral Gmsh + SciPy sparse FEM covering all 4 wheels (X, Y, Z, D) with baseline comparison (`v0022`) AND final redesigned verification:\n     - **Modal**: 1st natural frequency `f1 >= 120 Hz` on all 4 wheels (well clear of `0-91.7 Hz` spin band).\n     - **12g 3-Axis Launch Overload**: von Mises Safety Factor `SF >= 2.0` on **ALL 4 wheels** (`sigma_vM <= 138 MPa` for AL6061-T6 `sigma_y = 276 MPa`).\n     - **0.55 N·m Peak Reaction Torque**: torsional stiffness `k_theta >= 50,000 N·m/rad`, tiny twist, low stress.\n     - **20 W Steady-State Thermal Conduction WITH Contact Resistance**: include realistic bolted-joint thermal interface conductance/resistance at wheel-to-carrier AND carrier-to-Y-beam / side-rail interfaces (explicitly documented in the report) and still meet `DeltaT <= 30 K` (`R_th <= 1.5 K/W`) on ALL 4 wheels.\n   - **Anchor Diagnostics & Mesh Convergence**:\n     - Report per-anchor reaction forces/moments (Y-beam vs side-rail clamp) and perform an explicit **bolt preload / anti-slip safety factor check** (`SF_slip >= 1.5`).\n     - Report per-anchor **heat-split percentages** (Y-beam vs side-rail).\n     - Run a **mesh-refinement convergence study** on the worst-case wheel (coarse vs fine tet mesh across critical ribs/bosses) proving stress and `f1` convergence and confirming `SF >= 2.0` on the refined mesh.\n4. **Final Verification & Zero Stale Hash (CRITICAL)**:\n   - Do NOT make any last-second geometry edits without re-running `swb build`, `swb check`, and `swb calc`!\n   - The final `build/wheel_mount_cae_report.json` MUST match the exact B-Rep geometry hash of the final build.\n   - Hard gates that MUST all PASS:\n     - Whole-robot mass `<= 95.0 kg` (target `<= 94.9 kg`);\n     - `11/11` static/check gates PASS (`0` interference, `0` floating parts, `30` driven DOFs intact, zero regressions to camera bay / 186-pose FCL sweep / rear radiator / MLI);\n     - `5/5` calc cards PASS (`attitude_4wheel`, `orbit_rcs`, `power_budget`, `thermal_budget`, `wheel_mount_cae`)."
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "file": "problem.jpg",
+          "caption": {
+            "zh": "问题起点：工作台三维视口里的基线支架",
+            "en": "Starting point: the baseline mount in the workbench 3D viewport"
+          }
+        },
+        {
+          "file": "bracket-3-stages.jpg",
+          "caption": {
+            "zh": "单轮支架三阶段：基线、第 1 轮闭腔箱梁、第 2 轮纯 CNC 工字梁",
+            "en": "Three stages of one mount: baseline, round-1 closed box, round-2 pure-CNC I-beam"
+          }
+        },
+        {
+          "file": "fem-fields.jpg",
+          "caption": {
+            "zh": "Wheel X 应力与温升云图，优化前后同一色标",
+            "en": "Wheel X stress and temperature fields before and after, same colour scale"
+          }
+        },
+        {
+          "file": "gate-summary.jpg",
+          "caption": {
+            "zh": "15 项门禁、接头校核与网格收敛核查",
+            "en": "15 gates, joint checks and mesh convergence"
+          }
+        }
+      ],
+      "docs": "showcase/wheel-mount-cae"
+    }
+  ]
+}

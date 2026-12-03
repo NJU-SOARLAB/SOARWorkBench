@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+_site/
+docs/site/.vitepress/dist/
+docs/site/.vitepress/cache/
+docs/site/public/showcase-assets/
+docs/site/public/logo.svg
+docs/site/public/favicon.png

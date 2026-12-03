@@ -1,0 +1,65 @@
+name: Deploy website and docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "showcase/**"
+      - "docs/site/**"
+      - "scripts/site/**"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: docs/site/package-lock.json
+
+      - name: Build the documentation
+        working-directory: docs/site
+        env:
+          SWB_DOCS_PUBLIC: "1"
+          SITE_BASE: /soar-workbench/
+          DOCS_BASE: /soar-workbench/docs/
+        run: |
+          npm ci
+          npm run build
+
+      # Fails when web/index.html or showcase/index.json is stale against its sources.
+      - name: Assemble landing page, showcase and docs
+        run: scripts/site/assemble.sh _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

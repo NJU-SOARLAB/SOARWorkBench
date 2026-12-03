@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOAR Workbench · 面向 Coding Agent 的机器人与航天器机械设计工作台</title>
+  <meta name="description" content="面向 Coding Agent 的机器人与航天器机械设计工作台：落盘设计树、11 项确定性检查、三维 FEM 与制造仿真导出。2026 年底开源。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SOAR Workbench · 面向 Coding Agent 的机器人与航天器机械设计工作台" />
+  <meta property="og:description" content="面向 Coding Agent 的机器人与航天器机械设计工作台：落盘设计树、11 项确定性检查、三维 FEM 与制造仿真导出。2026 年底开源。" />
+  <meta property="og:image" content="https://www.soar-lab.org/soar-workbench/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.soar-lab.org/soar-workbench/zh/" />
+  <link rel="alternate" hreflang="en" href="https://www.soar-lab.org/soar-workbench/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://www.soar-lab.org/soar-workbench/zh/" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-lang="zh" data-root="../" data-docs="../docs/">
+  <a class="skip-link" href="#showcase">跳到作品展示</a>
+
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./">
+        <img src="../assets/logo.svg" alt="" width="34" height="34" />
+        <span>SOAR Workbench</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-wide" href="#showcase">作品展示</a>
+        <a class="nav-wide" href="#workflow">全流程</a>
+        <a class="nav-wide" href="#interaction">设计修改</a>
+        <a class="nav-wide" href="#cae">CAE 用例</a>
+        <a class="nav-docs" href="../docs/">文档</a>
+        <a href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">GitHub</a>
+        <a class="lang-switch" href="../" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>即将开源 · 2026 年底</p>
+          <h1>让 Agent 交出可加工整机</h1>
+          <p class="hero-lead">SOAR Workbench 给 Codex、Claude Code 这类 Coding Agent 配上落盘的设计树、11 项确定性检查和有限元。工程师指方向，Agent 把一段文字需求做成可加工、可装配、可仿真的整机；用命令行 swb，或用浏览器里的三维工作台。</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#showcase">
+              <span>看三维作品</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10h11m0 0-4.2-4.2M15.500 10l-4.2 4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="../docs/">阅读文档</a>
+            <a class="btn btn-ghost" href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.700a8.300 8.300 0 0 0-2.620 16.180c.410.080.560-.180.560-.400v-1.400c-2.310.500-2.800-1.110-2.800-1.110-.380-.960-.920-1.220-.920-1.220-.750-.510.060-.500.060-.500.830.060 1.270.850 1.270.850.740 1.270 1.940.900 2.410.690.070-.540.290-.900.520-1.110-1.840-.210-3.780-.920-3.780-4.100 0-.910.320-1.650.850-2.230-.080-.210-.370-1.050.080-2.190 0 0 .700-.220 2.280.850a7.900 7.900 0 0 1 4.160 0c1.580-1.070 2.280-.850 2.280-.850.450 1.140.170 1.980.080 2.190.530.580.850 1.320.850 2.230 0 3.190-1.940 3.890-3.790 4.090.300.260.560.760.560 1.540v2.280c0 .220.150.480.570.400A8.300 8.300 0 0 0 10 1.700Z" /></svg>
+              <span>GitHub 点 Star</span>
+            </a>
+          </div>
+          <p class="hero-status">源代码计划于 2026 年底开源，文档站已先行上线。到 GitHub 点 Star / Watch，发布时会收到通知。</p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage" data-viewer data-entry="apollo-lm" data-tone="dark">
+            <img class="stage-poster" src="../assets/poster-apollo.png" alt="Apollo 11 登月舱 LM-5 的参数化 CAD 模型" width="960" height="840" />
+            <button class="stage-load" type="button" hidden>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.500 6.500 10 3l6.500 3.500v7L10 17l-6.500-3.500v-7Z" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /><path d="M3.500 6.500 10 10l6.500-3.500M10 10v7" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /></svg>
+              <span>加载三维模型</span>
+            </button>
+          </div>
+          <p class="stage-caption"><b>Apollo 11 登月舱 LM-5 “Eagle”</b><span>386 件 · 15,124 kg · 按一段文字需求 1:1 复刻，可拖动查看</span></p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="fact-strip">
+          <li><strong>386 件</strong><span>Apollo 11 登月舱整机装配</span></li>
+          <li><strong>22.5 分钟</strong><span>高保真一轮，零件从 106 件做到 364 件</span></li>
+          <li><strong>11 项检查</strong><span>每次构建都跑的确定性检查</span></li>
+          <li><strong>L1 → L4</strong><span>从概念布局到制造放行</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="showcase" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">作品展示</p>
+          <h2>直接在浏览器里拆看整机</h2>
+          <p>下面的整机都由 Coding Agent 在 SOAR Workbench 里完成。转一转、拉开爆炸图、点一个零件看它在设计树里的位置，再对照当时交给 Agent 的原始提示词。</p>
+        </div>
+
+        <div class="showcase" data-showcase
+          data-label-prompt="生成它的提示词"
+          data-label-reproduce="在文档里照着复现"
+          data-label-copy="复制"
+          data-label-copied="已复制"
+          data-label-more="展开全文"
+          data-label-less="收起"
+          data-label-load="加载三维模型"
+          data-label-by="作者"
+          data-label-agent="Agent 路线"
+          data-slot-title="留给你的展示位"
+          data-slot-blurb="用 swb 做完设计、通过检查，把投稿提示词交给你的 Coding Agent，它会打包模型并提 PR。"
+          data-slot-cta="怎么投稿">
+          <div class="showcase-rail" role="group" aria-label="作品展示"></div>
+          <div class="showcase-main">
+            <div class="stage stage-light showcase-stage"></div>
+            <div class="showcase-info" aria-live="polite"></div>
+          </div>
+          <noscript><p class="noscript-note">作品展示需要启用 JavaScript；也可以直接在文档站查看。</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">全栈全流程</p>
+          <h2>从一句需求，到可加工、可仿真的整机</h2>
+          <p>分钟级 AIGC 概念探索、秒到分钟级子装配 Agent 内循环、小时到天级分层集成轮次三层嵌套，按 L1 至 L4 四档成熟度逐级收口。</p>
+        </div>
+
+        <ol class="pipeline">
+          <li><span class="step-no">01</span><h3>AIGC 概念图</h3><p>分钟级生成外观与布局概念图，并与同视角 CAD 渲染并排比对收口。</p><code>swb concept</code></li>
+          <li><span class="step-no">02</span><h3>参数化设计树</h3><p>整机到零件四级落盘：一子装配一文件，一零件一函数，按 L1 至 L4 推进。</p><code>swb tree · swb stage</code></li>
+          <li><span class="step-no">03</span><h3>11 项确定性检查</h3><p>swb go 一条命令完成构建、质量质心速算和水密、干涉、禁区等 11 项检查，摘要不超过 25 行。</p><code>swb go</code></li>
+          <li><span class="step-no">04</span><h3>有限元与热校核</h3><p>内置粗细双网格静力有限元、运动扫掠与热网络；更复杂的工况由 Agent 写成项目内的计算卡。结果不可信时如实判为 not_credible。</p><code>swb fem · swb calc</code></li>
+          <li><span class="step-no">05</span><h3>制造导出</h3><p>导出单件 STEP、DXF/PDF 消隐三视图、打印 STL 与树状 BOM。</p><code>swb export shop</code></li>
+          <li><span class="step-no">06</span><h3>仿真导出</h3><p>生成完整关节版与刚体版两套仿真包，经 MuJoCo 自检，可进 Isaac。</p><code>swb export sim</code></li>
+        </ol>
+
+        <div class="looks">
+          <div class="looks-head">
+            <h3>算得过，也要好看</h3>
+            <p>AIGC 概念图先定下比例与外观基调，参数化 CAD 再按同一视角渲染出来并排比对，在包络、质量预算和干涉检查之内把造型收住。</p>
+          </div>
+          <div class="looks-grid">
+            <figure class="diptych">
+              <div class="diptych-pair">
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="../assets/apollo-concept.jpg" data-zoom-caption="Apollo 11 登月舱 LM-5 · AIGC 概念图"><img src="../assets/apollo-concept.jpg" alt="Apollo 11 登月舱 LM-5 · AIGC 概念图" loading="lazy" width="1200" height="800" /><span>AIGC 概念图</span></div>
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="../assets/apollo-cad.jpg" data-zoom-caption="Apollo 11 登月舱 LM-5 · 参数化 CAD 渲染"><img src="../assets/apollo-cad.jpg" alt="Apollo 11 登月舱 LM-5 · 参数化 CAD 渲染" loading="lazy" width="1200" height="900" /><span>参数化 CAD 渲染</span></div>
+              </div>
+              <figcaption>Apollo 11 登月舱 LM-5</figcaption>
+            </figure>
+            <figure class="diptych">
+              <div class="diptych-pair">
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="../assets/biped-concept.jpg" data-zoom-caption="biped25 桌面双足 · AIGC 概念图"><img src="../assets/biped-concept.jpg" alt="biped25 桌面双足 · AIGC 概念图" loading="lazy" width="1134" height="1200" /><span>AIGC 概念图</span></div>
+                <div class="is-zoomable" role="button" tabindex="0" data-zoom-src="../assets/biped-cad.jpg" data-zoom-caption="biped25 桌面双足 · 参数化 CAD 渲染"><img src="../assets/biped-cad.jpg" alt="biped25 桌面双足 · 参数化 CAD 渲染" loading="lazy" width="1200" height="900" /><span>参数化 CAD 渲染</span></div>
+              </div>
+              <figcaption>biped25 桌面双足</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interaction" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">人机交互</p>
+          <h2>指哪改哪：在视口里点零件，Agent 改那一个函数</h2>
+          <p>设计修改不靠重新描述整台机器。在三维视口里剖切、爆炸、测距，点中要改的零件或画圈批注；工作台把它对应到源码里的一个函数，Agent 只动那里，然后自动复检。</p>
+        </div>
+
+        <div class="interaction">
+          <ol class="steps">
+            <li><span class="step-no">1</span><div><h3>点选零件或画圈批注</h3><p>在三维视口中剖切、爆炸、测距，直接点选目标零件，或用红绿画笔标出区域批注。</p></div></li>
+            <li><span class="step-no">2</span><div><h3>定位到零件的源码函数</h3><p>一个子装配一个文件，一个零件一个函数；视口点选直接定位到源码，Agent 原地修改该零件函数。</p></div></li>
+            <li><span class="step-no">3</span><div><h3>swb go 自动复检</h3><p>每次改完运行 swb go：重新构建，重算质量质心，再跑 11 项确定性检查，只返回与上次相比的变化。</p></div></li>
+            <li><span class="step-no">4</span><div><h3>版本快照，随时回退</h3><p>每轮修改生成版本快照，支持前后对比几何与检查结果，随时非破坏性回退。</p></div></li>
+          </ol>
+
+          <div class="interaction-visual">
+            <figure class="shot is-zoomable" role="button" tabindex="0" data-zoom-src="../assets/ui-part-source.jpg" data-zoom-caption="在工作台里点中一个零件：右侧给出它的路径、材料、质量，以及源码位置 subsystems/camera.py:37">
+              <img src="../assets/ui-part-source.jpg" alt="在工作台里点中一个零件：右侧给出它的路径、材料、质量，以及源码位置 subsystems/camera.py:37" loading="lazy" width="1440" height="900" />
+              <span class="zoom-pill" aria-hidden="true">点击放大</span>
+            </figure>
+            <div class="term" aria-label="一次设计修改的命令示意">
+              <div class="term-bar"><i></i><i></i><i></i><span>一次修改的过程（示意）</span></div>
+              <pre><span class="t-you">你</span> “这个相机外壳加厚到 2 mm”
+<span class="t-agent">agent</span> swb where camera/camera_white_shell
+      <span class="t-dim">subsystems/camera.py:37 · build()</span>
+<span class="t-agent">agent</span> swb go
+      <span class="t-ok">构建 → 质量速算 → 11 项检查，返回差量摘要</span>
+<span class="t-you">你</span> swb version restore v1 --dry-run</pre>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-link"><a href="../docs/guide/design-changes.html">看完整的设计修改教程 →</a></p>
+      </div>
+    </section>
+
+    <section id="cae" class="section section-dark">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">CAE 用例</p>
+          <h2>指出隐患，用有限元定案，再重新设计</h2>
+          <p>SR-100 空间机器人整机 930 余件、约 94.9 kg、30 个自由度。工程师在视口里看图，指出动量轮支架传热受阻、悬臂易共振、扭转偏软。Agent 为这个项目写了一套三维四面体有限元，和参数化 CAD 组成闭环重新设计，整机质量只增加 3.9 g。</p>
+        </div>
+
+        <div class="cae">
+          <div class="cae-stage">
+            <div class="stage" data-viewer data-entry="wheel-mount-cae" data-tone="dark" data-start="after">
+              <img class="stage-poster" src="../assets/poster-wheel-mount.png" alt="SR-100 动量轮支架的三维模型" loading="lazy" width="960" height="720" />
+              <button class="stage-load" type="button" hidden>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.500 6.500 10 3l6.500 3.500v7L10 17l-6.500-3.500v-7Z" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /><path d="M3.500 6.500 10 10l6.500-3.500M10 10v7" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" /></svg>
+                <span>加载三维模型</span>
+              </button>
+            </div>
+            <p class="stage-caption"><b>动量轮支架，修改前后</b><span>左上角切换修改前后；半透明的是主框架</span></p>
+          </div>
+
+          <div class="metrics">
+            <article class="metric" data-before="20.9" data-after="128.0" data-gate="120" data-max="150">
+              <h3>一阶固有频率</h3>
+              <p class="metric-values"><s>20.9</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>128.0</strong><span>Hz</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">门槛 ≥ 120 Hz</p>
+              <p class="metric-note">支架固定在梁面上时，高于 0–91.7 Hz 的转子激励带。</p>
+            </article>
+            <article class="metric" data-before="0.59" data-after="3.36" data-gate="2" data-max="4">
+              <h3>12g 过载安全系数</h3>
+              <p class="metric-values"><s>0.59</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>3.36</strong><span>×</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">门槛 ≥ 2.0</p>
+              <p class="metric-note">原支架峰值应力超过 AL6061-T6 的屈服强度 276 MPa。</p>
+            </article>
+            <article class="metric" data-before="2068" data-after="54180" data-gate="50000" data-max="62000">
+              <h3>扭转刚度</h3>
+              <p class="metric-values"><s>2,068</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>54,180</strong><span>N·m/rad</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">门槛 ≥ 50,000 N·m/rad</p>
+              <p class="metric-note">承受 0.55 N·m 反应力矩时的转轴刚度。</p>
+            </article>
+            <article class="metric is-lower" data-before="101.1" data-after="21.3" data-gate="30" data-max="110">
+              <h3>20 W 稳态导热温升</h3>
+              <p class="metric-values"><s>101.1</s><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" /></svg><strong>21.3</strong><span>K</span></p>
+              <div class="meter" aria-hidden="true"><i class="meter-before"></i><i class="meter-after"></i><b class="meter-gate"></b></div>
+              <p class="metric-gate">门槛 ≤ 30 K</p>
+              <p class="metric-note">含接触热阻；横梁带走约 79%，纵梁约 21%。</p>
+            </article>
+            <p class="metric-legend"><span class="key key-before"></span>修改前<span class="key key-after"></span>修改后<span class="key key-gate"></span>门槛<em>均取四个轮位中最差的一个</em></p>
+          </div>
+        </div>
+
+        <div class="cae-foot">
+          <figure class="shot shot-paper is-zoomable" role="button" tabindex="0" data-zoom-src="../assets/cae-fem-fields.jpg" data-zoom-caption="Wheel X 支架的三维四面体有限元云图：上为 12g 应力，下为 20 W 温升；左为原设计，右为重新设计后" data-zoom-surface="light">
+            <img src="../assets/cae-fem-fields.jpg" alt="Wheel X 支架的三维四面体有限元云图：上为 12g 应力，下为 20 W 温升；左为原设计，右为重新设计后" loading="lazy" width="2000" height="1471" />
+            <span class="zoom-pill" aria-hidden="true">点击放大</span>
+          </figure>
+          <div class="cae-honest">
+            <h3>门禁拦下了什么，还差什么</h3>
+            <p>第一轮的闭腔箱梁指标更好，但独立盲审 Agent 指出铣刀进不去封闭内腔，方案被打回；第二轮改成可纯 CNC 加工的敞开工字梁。局部应力网格收敛、深腔刀柄可达性、装配路径 3 项门禁尚未收口，工作台因此没有自动合入。把主框架的柔度算进去后，系统基频降到 53.5–65.6 Hz，又落回激励带：下一步要改的是框架。</p>
+            <a class="btn btn-ghost" href="../docs/showcase/wheel-mount-cae.html">读完整案例 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">即将开源</p>
+          <h2>源代码将于 2026 年底开源</h2>
+          <p>开源前的整理还在进行，文档站和案例先上线。现在可以读文档、拆看三维作品，并关注仓库。</p>
+        </div>
+
+        <div class="start-grid">
+          <article class="soon-card">
+            <span class="soon-badge">即将开源</span>
+            <h3>NJU-SOARLAB / soar-workbench</h3>
+            <p>仓库已经建好，源码、基准案例与安装包会发布在这里。Star 或 Watch，发布时 GitHub 会通知你。</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.800 2.500 5.300 5.700.700-4.200 4 1.100 5.700L10 14.700l-5.100 2.800L6 11.800l-4.200-4 5.700-.700L10 1.800Z" /></svg>
+                <span>到 GitHub 点 Star</span>
+              </a>
+            </div>
+            <p class="soon-repo">github.com/NJU-SOARLAB/soar-workbench</p>
+          </article>
+
+          <div class="docs-directory">
+            <a class="doc-row" href="../docs/guide/quickstart.html"><div><strong>快速上手</strong><span>认识 swb 命令行、浏览器三维工作台与单命令 swb go 检查闭环</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="../docs/guide/tutorial-forward-design.html"><div><strong>正向设计教程</strong><span>从一句需求与 AIGC 概念图出发，沿设计树从 L1 推进至 L4 制造放行</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="../docs/guide/design-changes.html"><div><strong>设计修改教程</strong><span>视口点选零件直达源码函数、红绿画笔区域批注、快照对比与无损回退</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="../docs/guide/tutorial-cad-cae-loop.html"><div><strong>CAD-CAE 联合优化案例</strong><span>SR-100 动量轮支架三维四面体 FEM 重构、独立盲审打回与未收口门禁复盘</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+            <a class="doc-row" href="../docs/showcase/"><div><strong>作品展示与复现提示词</strong><span>Apollo 11 登月舱、biped25 双足与动量轮支架的三维模型、关键数据和原始提示词</span></div><span class="doc-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">投稿</p>
+          <h2>把你的作品放上展示位</h2>
+          <p>展示位对所有人开放。把下面这段提示词交给你的 Coding Agent，它会压缩模型、整理提示词和关键数据、跑校验，并向仓库提 PR。</p>
+        </div>
+
+        <div class="contribute">
+          <ol class="steps steps-compact">
+            <li><span class="step-no">1</span><div><h3>在 swb 项目里跑通</h3><p>设计通过 swb go 的检查，build/assembly.glb 已生成。</p></div></li>
+            <li><span class="step-no">2</span><div><h3>把提示词交给 Agent</h3><p>它会建好 showcase/entries/&lt;id&gt;/，写入模型、封面、提示词与数据。</p></div></li>
+            <li><span class="step-no">3</span><div><h3>校验并提 PR</h3><p>校验通过后提交到 NJU-SOARLAB/soar-workbench，合入即上线。</p></div></li>
+          </ol>
+          <div class="prompt-card" data-prompt-src="../showcase/SUBMIT_PROMPT.zh.md">
+            <div class="prompt-bar">
+              <span>投稿提示词</span>
+              <button class="copy-btn" type="button" data-copy data-label-copied="已复制">复制提示词</button>
+            </div>
+            <pre class="prompt-text" tabindex="0">加载中…</pre>
+          </div>
+        </div>
+        <p class="section-link"><a href="../docs/showcase/contribute.html">投稿说明与条目格式 →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <a href="https://www.soar-lab.org/" target="_blank" rel="noopener"><img src="../assets/institutions.png" alt="Nanjing University · SOARLAB" width="760" height="190" /></a>
+        <span>SOARLAB · 南京大学智能科学与技术学院</span>
+      </div>
+      <div class="footer-links">
+        <a href="../docs/">文档</a>
+        <a href="../docs/showcase/">作品展示</a>
+        <a href="https://github.com/NJU-SOARLAB/soar-workbench" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.soar-lab.org/" target="_blank" rel="noopener">SOARLAB</a>
+        <a href="../" lang="en">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="图片预览">
+    <button type="button" class="lightbox-close" aria-label="关闭">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script type="module" src="../app.js"></script>
+</body>
+</html>

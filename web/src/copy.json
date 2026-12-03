@@ -1,0 +1,648 @@
+{
+  "meta": {
+    "title": {
+      "zh": "SOAR Workbench · 面向 Coding Agent 的机器人与航天器机械设计工作台",
+      "en": "SOAR Workbench · Robot & Spacecraft CAD for Coding Agents"
+    },
+    "description": {
+      "zh": "面向 Coding Agent 的机器人与航天器机械设计工作台：落盘设计树、11 项确定性检查、三维 FEM 与制造仿真导出。2026 年底开源。",
+      "en": "Robot & spacecraft CAD workbench for Coding Agents: parametric design tree, 11 deterministic checks, 3D FEM, STEP & sim export. Open source late 2026."
+    }
+  },
+  "hero": {
+    "eyebrow": {
+      "zh": "即将开源 · 2026 年底",
+      "en": "Open source · coming late 2026"
+    },
+    "h1": {
+      "zh": "让 Agent 交出可加工整机",
+      "en": "Build machinable robots and spacecraft with Coding Agents"
+    },
+    "lead": {
+      "zh": "SOAR Workbench 给 Codex、Claude Code 这类 Coding Agent 配上落盘的设计树、11 项确定性检查和有限元。工程师指方向，Agent 把一段文字需求做成可加工、可装配、可仿真的整机；用命令行 swb，或用浏览器里的三维工作台。",
+      "en": "SOAR Workbench gives Coding Agents such as Codex and Claude Code a design tree on disk, 11 deterministic checks and FEM. With an engineer pointing the way, an Agent takes a written brief to hardware that can be machined, assembled and simulated, from the swb command line or the 3D workbench in the browser."
+    },
+    "cta_primary": {
+      "zh": "看三维作品",
+      "en": "Explore the 3D showcase"
+    },
+    "cta_secondary": {
+      "zh": "阅读文档",
+      "en": "Read the docs"
+    },
+    "cta_github": {
+      "zh": "GitHub 点 Star",
+      "en": "Star on GitHub"
+    },
+    "status": {
+      "zh": "源代码计划于 2026 年底开源，文档站已先行上线。到 GitHub 点 Star / Watch，发布时会收到通知。",
+      "en": "Source release is planned for late 2026; the documentation is already online. Star or watch the repository on GitHub to hear when it lands."
+    },
+    "poster_alt": {
+      "zh": "Apollo 11 登月舱 LM-5 的参数化 CAD 模型",
+      "en": "Parametric CAD model of the Apollo 11 lunar module LM-5"
+    },
+    "caption_title": {
+      "zh": "Apollo 11 登月舱 LM-5 “Eagle”",
+      "en": "Apollo 11 LM-5 “Eagle”"
+    },
+    "caption_text": {
+      "zh": "386 件 · 15,124 kg · 按一段文字需求 1:1 复刻，可拖动查看",
+      "en": "386 parts · 15,124 kg · rebuilt 1:1 from a written brief. Drag it."
+    },
+    "facts": [
+      {
+        "value": {
+          "zh": "386 件",
+          "en": "386 parts"
+        },
+        "label": {
+          "zh": "Apollo 11 登月舱整机装配",
+          "en": "in the Apollo 11 lunar module assembly"
+        }
+      },
+      {
+        "value": {
+          "zh": "22.5 分钟",
+          "en": "22.5 min"
+        },
+        "label": {
+          "zh": "高保真一轮，零件从 106 件做到 364 件",
+          "en": "for the high-fidelity pass, 106 → 364 parts"
+        }
+      },
+      {
+        "value": {
+          "zh": "11 项检查",
+          "en": "11 checks"
+        },
+        "label": {
+          "zh": "每次构建都跑的确定性检查",
+          "en": "deterministic, on every build"
+        }
+      },
+      {
+        "value": {
+          "zh": "L1 → L4",
+          "en": "L1 → L4"
+        },
+        "label": {
+          "zh": "从概念布局到制造放行",
+          "en": "concept layout to manufacturing release"
+        }
+      }
+    ]
+  },
+  "showcase": {
+    "h2": {
+      "zh": "直接在浏览器里拆看整机",
+      "en": "Take the assemblies apart in your browser"
+    },
+    "lead": {
+      "zh": "下面的整机都由 Coding Agent 在 SOAR Workbench 里完成。转一转、拉开爆炸图、点一个零件看它在设计树里的位置，再对照当时交给 Agent 的原始提示词。",
+      "en": "Every assembly below was built by a Coding Agent in SOAR Workbench. Orbit it, pull it apart, click a part to see where it sits in the design tree, then read the prompt the Agent was given."
+    },
+    "prompt_label": {
+      "zh": "生成它的提示词",
+      "en": "Prompt that built it"
+    },
+    "reproduce": {
+      "zh": "在文档里照着复现",
+      "en": "Reproduce in the docs"
+    },
+    "slot": {
+      "title": {
+        "zh": "留给你的展示位",
+        "en": "Your machine goes here"
+      },
+      "blurb": {
+        "zh": "用 swb 做完设计、通过检查，把投稿提示词交给你的 Coding Agent，它会打包模型并提 PR。",
+        "en": "Build an assembly with swb, pass the checks, and hand the submission prompt to your Coding Agent. It packages the model and opens the PR."
+      },
+      "cta": {
+        "zh": "怎么投稿",
+        "en": "How to submit"
+      }
+    },
+    "kicker": {
+      "zh": "作品展示",
+      "en": "Showcase"
+    },
+    "by": {
+      "zh": "作者",
+      "en": "By"
+    },
+    "agent": {
+      "zh": "Agent 路线",
+      "en": "Agent route"
+    }
+  },
+  "pipeline": {
+    "h2": {
+      "zh": "从一句需求，到可加工、可仿真的整机",
+      "en": "From a one-line brief to a machine you can build and simulate"
+    },
+    "lead": {
+      "zh": "分钟级 AIGC 概念探索、秒到分钟级子装配 Agent 内循环、小时到天级分层集成轮次三层嵌套，按 L1 至 L4 四档成熟度逐级收口。",
+      "en": "Three nested loops advance designs from L1 concept layout to L4 manufacturing release: minute-scale AIGC concepting, second-to-minute subassembly Agent iterations, and hour-to-day layered integration rounds."
+    },
+    "steps": [
+      {
+        "title": {
+          "zh": "AIGC 概念图",
+          "en": "AIGC concept loop"
+        },
+        "text": {
+          "zh": "分钟级生成外观与布局概念图，并与同视角 CAD 渲染并排比对收口。",
+          "en": "Generate concept views in minutes and compare them side by side against matching-camera CAD renders."
+        }
+      },
+      {
+        "title": {
+          "zh": "参数化设计树",
+          "en": "Parametric design tree"
+        },
+        "text": {
+          "zh": "整机到零件四级落盘：一子装配一文件，一零件一函数，按 L1 至 L4 推进。",
+          "en": "On-disk hierarchy from machine to part: one file per subassembly, one function per part, advancing across L1 to L4 maturity."
+        }
+      },
+      {
+        "title": {
+          "zh": "11 项确定性检查",
+          "en": "11 deterministic checks"
+        },
+        "text": {
+          "zh": "swb go 一条命令完成构建、质量质心速算和水密、干涉、禁区等 11 项检查，摘要不超过 25 行。",
+          "en": "One command, swb go, builds, computes mass and centre of mass, and runs 11 checks from watertightness to exact interference, in a summary of 25 lines or fewer."
+        }
+      },
+      {
+        "title": {
+          "zh": "有限元与热校核",
+          "en": "FEM and thermal checks"
+        },
+        "text": {
+          "zh": "内置粗细双网格静力有限元、运动扫掠与热网络；更复杂的工况由 Agent 写成项目内的计算卡。结果不可信时如实判为 not_credible。",
+          "en": "Built-in static FEM on a coarse and a fine mesh, motion sweeps and a thermal network; harder load cases become calculation cards the Agent writes in the project. A result that cannot be trusted is reported as not_credible."
+        }
+      },
+      {
+        "title": {
+          "zh": "制造导出",
+          "en": "Manufacturing export"
+        },
+        "text": {
+          "zh": "导出单件 STEP、DXF/PDF 消隐三视图、打印 STL 与树状 BOM。",
+          "en": "Exports per-part STEP files, hidden-line 3-view drawings (SVG, 1:1 DXF, PDF), print-oriented STLs, and a hierarchical BOM."
+        }
+      },
+      {
+        "title": {
+          "zh": "仿真导出",
+          "en": "Simulation export"
+        },
+        "text": {
+          "zh": "生成完整关节版与刚体版两套仿真包，经 MuJoCo 自检，可进 Isaac。",
+          "en": "Writes an articulated package and a rigid-body package, self-checked in MuJoCo and ready for Isaac."
+        }
+      }
+    ],
+    "kicker": {
+      "zh": "全栈全流程",
+      "en": "Full-stack workflow"
+    }
+  },
+  "interaction": {
+    "h2": {
+      "zh": "指哪改哪：在视口里点零件，Agent 改那一个函数",
+      "en": "Point at it: click a part, the Agent edits that one function"
+    },
+    "lead": {
+      "zh": "设计修改不靠重新描述整台机器。在三维视口里剖切、爆炸、测距，点中要改的零件或画圈批注；工作台把它对应到源码里的一个函数，Agent 只动那里，然后自动复检。",
+      "en": "A design change does not start by describing the whole machine again. Section, explode and measure in the 3D viewport, click the part or circle the region; the workbench maps it to one function in the source, the Agent edits only that, and the checks run again."
+    },
+    "steps": [
+      {
+        "title": {
+          "zh": "点选零件或画圈批注",
+          "en": "Click a part or mark a region"
+        },
+        "text": {
+          "zh": "在三维视口中剖切、爆炸、测距，直接点选目标零件，或用红绿画笔标出区域批注。",
+          "en": "Section, explode, or measure the assembly in 3D, click any part, or paint red and green region annotations directly on the viewport."
+        }
+      },
+      {
+        "title": {
+          "zh": "定位到零件的源码函数",
+          "en": "Locate the part's source function"
+        },
+        "text": {
+          "zh": "一个子装配一个文件，一个零件一个函数；视口点选直接定位到源码，Agent 原地修改该零件函数。",
+          "en": "With one file per subassembly and one function per part, clicking a part jumps straight to its source function for targeted Agent edits."
+        }
+      },
+      {
+        "title": {
+          "zh": "swb go 自动复检",
+          "en": "Re-check with swb go"
+        },
+        "text": {
+          "zh": "每次改完运行 swb go：重新构建，重算质量质心，再跑 11 项确定性检查，只返回与上次相比的变化。",
+          "en": "After each edit swb go rebuilds, recomputes mass and centre of mass, re-runs the 11 deterministic checks and reports only what changed since the last build."
+        }
+      },
+      {
+        "title": {
+          "zh": "版本快照，随时回退",
+          "en": "Snapshot, compare, roll back"
+        },
+        "text": {
+          "zh": "每轮修改生成版本快照，支持前后对比几何与检查结果，随时非破坏性回退。",
+          "en": "Every iteration records a version snapshot so you can compare revisions and roll back non-destructively at any time."
+        }
+      }
+    ],
+    "link": {
+      "zh": "看完整的设计修改教程",
+      "en": "Read the design-change guide"
+    },
+    "kicker": {
+      "zh": "人机交互",
+      "en": "Human in the loop"
+    },
+    "shot_caption": {
+      "zh": "在工作台里点中一个零件：右侧给出它的路径、材料、质量，以及源码位置 subsystems/camera.py:37",
+      "en": "A part selected in the workbench: path, material and mass on the right, with its source location subsystems/camera.py:37"
+    },
+    "term_aria": {
+      "zh": "一次设计修改的命令示意",
+      "en": "Sketch of one design-change session"
+    },
+    "term_title": {
+      "zh": "一次修改的过程（示意）",
+      "en": "One change, start to finish (illustrative)"
+    },
+    "term": {
+      "you": {
+        "zh": "你",
+        "en": "you"
+      },
+      "ask": {
+        "zh": "“这个相机外壳加厚到 2 mm”",
+        "en": "“Thicken this camera shell to 2 mm.”"
+      },
+      "checks": {
+        "zh": "构建 → 质量速算 → 11 项检查，返回差量摘要",
+        "en": "build → mass card → 11 checks, summary of what changed"
+      }
+    }
+  },
+  "cae": {
+    "h2": {
+      "zh": "指出隐患，用有限元定案，再重新设计",
+      "en": "Flag the risk, settle it with FEM, redesign"
+    },
+    "lead": {
+      "zh": "SR-100 空间机器人整机 930 余件、约 94.9 kg、30 个自由度。工程师在视口里看图，指出动量轮支架传热受阻、悬臂易共振、扭转偏软。Agent 为这个项目写了一套三维四面体有限元，和参数化 CAD 组成闭环重新设计，整机质量只增加 3.9 g。",
+      "en": "The SR-100 space robot has 930-odd parts, about 94.9 kg and 30 degrees of freedom. Looking at the viewport, an engineer flagged its reaction-wheel mount: blocked heat path, a cantilever prone to resonance, soft in torsion. The Agent wrote a 3D tetrahedral FEM for the project and redesigned the mount in a loop with the parametric CAD, adding 3.9 g to the whole robot."
+    },
+    "metrics": [
+      {
+        "label": {
+          "zh": "一阶固有频率",
+          "en": "First natural frequency"
+        },
+        "note": {
+          "zh": "支架固定在梁面上时，高于 0–91.7 Hz 的转子激励带。",
+          "en": "With the mount fixed at the beam faces: above the 0–91.7 Hz rotor excitation band."
+        }
+      },
+      {
+        "label": {
+          "zh": "12g 过载安全系数",
+          "en": "Safety factor at 12 g"
+        },
+        "note": {
+          "zh": "原支架峰值应力超过 AL6061-T6 的屈服强度 276 MPa。",
+          "en": "The baseline peak stress exceeded the 276 MPa yield of AL6061-T6."
+        }
+      },
+      {
+        "label": {
+          "zh": "扭转刚度",
+          "en": "Torsional stiffness"
+        },
+        "note": {
+          "zh": "承受 0.55 N·m 反应力矩时的转轴刚度。",
+          "en": "About the spin axis, under the 0.55 N·m reaction torque."
+        }
+      },
+      {
+        "label": {
+          "zh": "20 W 稳态导热温升",
+          "en": "Temperature rise at 20 W"
+        },
+        "note": {
+          "zh": "含接触热阻；横梁带走约 79%，纵梁约 21%。",
+          "en": "Contact resistance included: about 79% leaves through the crossbeam, 21% through the rails."
+        }
+      }
+    ],
+    "before_label": {
+      "zh": "修改前",
+      "en": "Before"
+    },
+    "after_label": {
+      "zh": "修改后",
+      "en": "After"
+    },
+    "honesty": {
+      "zh": "第一轮的闭腔箱梁指标更好，但独立盲审 Agent 指出铣刀进不去封闭内腔，方案被打回；第二轮改成可纯 CNC 加工的敞开工字梁。局部应力网格收敛、深腔刀柄可达性、装配路径 3 项门禁尚未收口，工作台因此没有自动合入。把主框架的柔度算进去后，系统基频降到 53.5–65.6 Hz，又落回激励带：下一步要改的是框架。",
+      "en": "Round one, a closed box beam, scored better, but an independent blind-review Agent pointed out that no end mill can reach a sealed cavity and sent it back. Round two is an open I-beam that can be CNC-machined. Three gates remain open (local stress mesh convergence, tool-holder reach in a deep pocket, assembly path), so the workbench did not merge it automatically. With the flexibility of the main frame included, the system's first mode drops to 53.5–65.6 Hz, back inside the excitation band: the frame is the next thing to change."
+    },
+    "link": {
+      "zh": "读完整案例",
+      "en": "Read the full case"
+    },
+    "kicker": {
+      "zh": "CAE 用例",
+      "en": "CAE case study"
+    },
+    "poster_alt": {
+      "zh": "SR-100 动量轮支架的三维模型",
+      "en": "3D model of the SR-100 reaction-wheel mount"
+    },
+    "caption_title": {
+      "zh": "动量轮支架，修改前后",
+      "en": "Reaction-wheel mount, before and after"
+    },
+    "caption_text": {
+      "zh": "左上角切换修改前后；半透明的是主框架",
+      "en": "Switch between before and after at top left. The main frame is shown translucent."
+    },
+    "gate": {
+      "zh": "门槛",
+      "en": "Gate"
+    },
+    "scope": {
+      "zh": "均取四个轮位中最差的一个",
+      "en": "Each value is the worst of the four wheel positions."
+    },
+    "fem_caption": {
+      "zh": "Wheel X 支架的三维四面体有限元云图：上为 12g 应力，下为 20 W 温升；左为原设计，右为重新设计后",
+      "en": "3D tetrahedral FEM fields for the Wheel X mount: stress at 12 g (top) and temperature rise at 20 W (bottom); baseline left, redesign right"
+    },
+    "honesty_title": {
+      "zh": "门禁拦下了什么，还差什么",
+      "en": "What the gates stopped, and what is still open"
+    }
+  },
+  "looks": {
+    "h2": {
+      "zh": "算得过，也要好看",
+      "en": "It has to pass the checks and look right"
+    },
+    "lead": {
+      "zh": "AIGC 概念图先定下比例与外观基调，参数化 CAD 再按同一视角渲染出来并排比对，在包络、质量预算和干涉检查之内把造型收住。",
+      "en": "An AIGC concept image sets proportions and character first. The parametric CAD is then rendered from the same camera and compared side by side, while staying inside the envelope, mass budget and interference checks."
+    },
+    "apollo": {
+      "zh": "Apollo 11 登月舱 LM-5",
+      "en": "Apollo 11 lunar module LM-5"
+    },
+    "biped": {
+      "zh": "biped25 桌面双足",
+      "en": "biped25 desktop biped"
+    },
+    "concept": {
+      "zh": "AIGC 概念图",
+      "en": "AIGC concept"
+    },
+    "cad": {
+      "zh": "参数化 CAD 渲染",
+      "en": "Parametric CAD render"
+    }
+  },
+  "start": {
+    "h2": {
+      "zh": "源代码将于 2026 年底开源",
+      "en": "The source opens in late 2026"
+    },
+    "lead": {
+      "zh": "开源前的整理还在进行，文档站和案例先上线。现在可以读文档、拆看三维作品，并关注仓库。",
+      "en": "Release preparation is under way; the documentation and the cases are online first. Read the guides, take the models apart, and follow the repository."
+    },
+    "docs": [
+      {
+        "title": {
+          "zh": "快速上手",
+          "en": "Quickstart"
+        },
+        "sub": {
+          "zh": "认识 swb 命令行、浏览器三维工作台与单命令 swb go 检查闭环",
+          "en": "Get oriented with the swb CLI, browser 3D workbench, and single-command swb go loop"
+        }
+      },
+      {
+        "title": {
+          "zh": "正向设计教程",
+          "en": "Forward-design tutorial"
+        },
+        "sub": {
+          "zh": "从一句需求与 AIGC 概念图出发，沿设计树从 L1 推进至 L4 制造放行",
+          "en": "Move from a one-line prompt and AIGC concept to an L4 manufacturing-release design tree"
+        }
+      },
+      {
+        "title": {
+          "zh": "设计修改教程",
+          "en": "Design-change guide"
+        },
+        "sub": {
+          "zh": "视口点选零件直达源码函数、红绿画笔区域批注、快照对比与无损回退",
+          "en": "Click parts to jump to source functions, paint red/green viewport markup, and roll back via snapshots"
+        }
+      },
+      {
+        "title": {
+          "zh": "CAD-CAE 联合优化案例",
+          "en": "CAD-CAE co-optimisation case"
+        },
+        "sub": {
+          "zh": "SR-100 动量轮支架三维四面体 FEM 重构、独立盲审打回与未收口门禁复盘",
+          "en": "SR-100 reaction wheel bracket 3D tetrahedral FEM redesign, blind-review rejection, and open gates"
+        }
+      },
+      {
+        "title": {
+          "zh": "作品展示与复现提示词",
+          "en": "Showcase and reproduction prompts"
+        },
+        "sub": {
+          "zh": "Apollo 11 登月舱、biped25 双足与动量轮支架的三维模型、关键数据和原始提示词",
+          "en": "3D models, key figures and the original prompts for the Apollo 11 lunar module, biped25 and the reaction-wheel mount"
+        }
+      }
+    ],
+    "kicker": {
+      "zh": "即将开源",
+      "en": "Coming soon"
+    },
+    "badge": {
+      "zh": "即将开源",
+      "en": "Coming soon"
+    },
+    "card_title": {
+      "zh": "NJU-SOARLAB / soar-workbench",
+      "en": "NJU-SOARLAB / soar-workbench"
+    },
+    "card_text": {
+      "zh": "仓库已经建好，源码、基准案例与安装包会发布在这里。Star 或 Watch，发布时 GitHub 会通知你。",
+      "en": "The repository is in place; the source, benchmark projects and packages will be published there. Star or watch it and GitHub will tell you when."
+    },
+    "card_cta": {
+      "zh": "到 GitHub 点 Star",
+      "en": "Star the repository"
+    }
+  },
+  "contribute": {
+    "h2": {
+      "zh": "把你的作品放上展示位",
+      "en": "Put your own machine on the showcase"
+    },
+    "lead": {
+      "zh": "展示位对所有人开放。把下面这段提示词交给你的 Coding Agent，它会压缩模型、整理提示词和关键数据、跑校验，并向仓库提 PR。",
+      "en": "The showcase is open to everyone. Hand the prompt below to your Coding Agent: it slims the model, collects your prompts and key figures, runs the validator and opens a pull request."
+    },
+    "cta": {
+      "zh": "复制提示词",
+      "en": "Copy prompt"
+    },
+    "kicker": {
+      "zh": "投稿",
+      "en": "Contribute"
+    },
+    "steps": [
+      {
+        "title": {
+          "zh": "在 swb 项目里跑通",
+          "en": "Finish it in swb"
+        },
+        "text": {
+          "zh": "设计通过 swb go 的检查，build/assembly.glb 已生成。",
+          "en": "Your design passes swb go and build/assembly.glb exists."
+        }
+      },
+      {
+        "title": {
+          "zh": "把提示词交给 Agent",
+          "en": "Give the prompt to your Agent"
+        },
+        "text": {
+          "zh": "它会建好 showcase/entries/<id>/，写入模型、封面、提示词与数据。",
+          "en": "It creates showcase/entries/<id>/ with the model, cover, prompts and figures."
+        }
+      },
+      {
+        "title": {
+          "zh": "校验并提 PR",
+          "en": "Validate and open the PR"
+        },
+        "text": {
+          "zh": "校验通过后提交到 NJU-SOARLAB/soar-workbench，合入即上线。",
+          "en": "Once the validator passes, the PR goes to NJU-SOARLAB/soar-workbench; merging publishes it."
+        }
+      }
+    ],
+    "prompt_title": {
+      "zh": "投稿提示词",
+      "en": "Submission prompt"
+    },
+    "link": {
+      "zh": "投稿说明与条目格式",
+      "en": "Submission guide and entry format"
+    }
+  },
+  "footer": {
+    "line": {
+      "zh": "SOARLAB · 南京大学智能科学与技术学院",
+      "en": "SOARLAB · School of Intelligence Science and Technology, Nanjing University"
+    }
+  },
+  "nav": {
+    "skip": {
+      "zh": "跳到作品展示",
+      "en": "Skip to showcase"
+    },
+    "aria": {
+      "zh": "主导航",
+      "en": "Primary navigation"
+    },
+    "showcase": {
+      "zh": "作品展示",
+      "en": "Showcase"
+    },
+    "workflow": {
+      "zh": "全流程",
+      "en": "Workflow"
+    },
+    "interaction": {
+      "zh": "设计修改",
+      "en": "Design changes"
+    },
+    "cae": {
+      "zh": "CAE 用例",
+      "en": "CAE case"
+    },
+    "docs": {
+      "zh": "文档",
+      "en": "Docs"
+    }
+  },
+  "ui": {
+    "copy": {
+      "zh": "复制",
+      "en": "Copy"
+    },
+    "copied": {
+      "zh": "已复制",
+      "en": "Copied"
+    },
+    "show_all": {
+      "zh": "展开全文",
+      "en": "Show full prompt"
+    },
+    "show_less": {
+      "zh": "收起",
+      "en": "Collapse"
+    },
+    "noscript": {
+      "zh": "作品展示需要启用 JavaScript；也可以直接在文档站查看。",
+      "en": "The showcase needs JavaScript; the documentation site lists every entry as well."
+    },
+    "zoom": {
+      "zh": "点击放大",
+      "en": "Click to zoom"
+    },
+    "lightbox": {
+      "zh": "图片预览",
+      "en": "Image preview"
+    },
+    "close": {
+      "zh": "关闭",
+      "en": "Close"
+    },
+    "loading": {
+      "zh": "加载中…",
+      "en": "Loading…"
+    }
+  },
+  "viewer": {
+    "load": {
+      "zh": "加载三维模型",
+      "en": "Load 3D model"
+    }
+  }
+}

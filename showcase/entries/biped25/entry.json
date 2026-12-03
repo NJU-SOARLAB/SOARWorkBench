@@ -1,0 +1,162 @@
+{
+  "id": "biped25",
+  "title": {
+    "zh": "biped25 桌面舵机双足机器人",
+    "en": "biped25 desktop servo biped"
+  },
+  "summary": {
+    "zh": "26 cm、12 个总线舵机的 3D 打印双足，从概念图一夜推进到 L4 制造放行：299 件、制造包已导出。",
+    "en": "A 26 cm, 12-servo 3D-printed biped taken overnight from a concept image to L4 release for manufacture: 299 parts with an exported shop package."
+  },
+  "tags": [
+    "legged-robot",
+    "forward-design",
+    "3d-printing"
+  ],
+  "author": {
+    "name": "SOARLAB",
+    "url": "https://www.soar-lab.org/"
+  },
+  "date": "2026-11-19",
+  "license": "CC-BY-4.0",
+  "cover": "cover.jpg",
+  "models": [
+    {
+      "id": "main",
+      "label": {
+        "zh": "整机（零位）",
+        "en": "Full robot, zero pose"
+      },
+      "file": "model.glb"
+    }
+  ],
+  "viewer": {
+    "azimuth": 108,
+    "elevation": 9
+  },
+  "stats": [
+    {
+      "label": {
+        "zh": "零件",
+        "en": "Parts"
+      },
+      "value": "299"
+    },
+    {
+      "label": {
+        "zh": "质量（验收构建）",
+        "en": "Mass (accepted build)"
+      },
+      "value": "1.135 kg"
+    },
+    {
+      "label": {
+        "zh": "总高（验收构建）",
+        "en": "Height (accepted build)"
+      },
+      "value": "259.9 mm"
+    },
+    {
+      "label": {
+        "zh": "自由度",
+        "en": "Degrees of freedom"
+      },
+      "value": "12"
+    },
+    {
+      "label": {
+        "zh": "标准件",
+        "en": "Standard parts"
+      },
+      "value": "227"
+    },
+    {
+      "label": {
+        "zh": "建模 Agent 调用",
+        "en": "Modelling Agent runs"
+      },
+      "value": "16"
+    }
+  ],
+  "agent": {
+    "harness": "Codex CLI + swb",
+    "model": "GPT-6.2 Astra",
+    "wall_time": {
+      "zh": "约 4 小时（16 次调用，三个子系统并行）",
+      "en": "about 4 h (16 runs, three subsystems in parallel)"
+    }
+  },
+  "prompts": [
+    {
+      "label": {
+        "zh": "1 需求与外观方向",
+        "en": "1 Requirements and appearance"
+      },
+      "file": {
+        "zh": "prompt-1-brief.zh.md",
+        "en": "prompt-1-brief.en.md"
+      }
+    },
+    {
+      "label": {
+        "zh": "2 L1 布局骨架",
+        "en": "2 L1 layout skeleton"
+      },
+      "file": {
+        "zh": "prompt-2-l1.zh.md",
+        "en": "prompt-2-l1.en.md"
+      }
+    },
+    {
+      "label": {
+        "zh": "3 L1 返工意见",
+        "en": "3 L1 rework notes"
+      },
+      "file": {
+        "zh": "prompt-3-l1-rework.zh.md",
+        "en": "prompt-3-l1-rework.en.md"
+      }
+    },
+    {
+      "label": {
+        "zh": "4 L2–L4 逐层推进",
+        "en": "4 L2–L4 level by level"
+      },
+      "file": {
+        "zh": "prompt-4-l2-l4.zh.md",
+        "en": "prompt-4-l2-l4.en.md"
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "file": "concept-b.jpg",
+      "caption": {
+        "zh": "选定的外观方向 B：工程裸露风格",
+        "en": "Chosen appearance direction B: exposed engineering style"
+      }
+    },
+    {
+      "file": "l1-rejected.jpg",
+      "caption": {
+        "zh": "L1 第 1 版：检查全过但腿呈“之”字形、宽 191 mm，被退回",
+        "en": "L1 version 1: all checks passed, but the zigzag legs and 191 mm width got it rejected"
+      }
+    },
+    {
+      "file": "concept-vs-l4.jpg",
+      "caption": {
+        "zh": "概念图 B 与 L4 最终构建同视角对照",
+        "en": "Concept B and the final L4 build at the same view"
+      }
+    },
+    {
+      "file": "review-sheet-l4.jpg",
+      "caption": {
+        "zh": "L4 构建九视角印相板",
+        "en": "Nine-view contact sheet of the L4 build"
+      }
+    }
+  ],
+  "docs": "showcase/biped25"
+}

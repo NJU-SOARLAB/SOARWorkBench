@@ -1,0 +1,17 @@
+{
+  "name": "soar-workbench-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-showcase.mjs",
+    "dev": "node scripts/sync-showcase.mjs && vitepress dev --host 127.0.0.1",
+    "build": "node scripts/sync-showcase.mjs && vitepress build",
+    "preview": "vitepress preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "4.3.2",
+    "mermaid": "11.4.1",
+    "vitepress": "1.6.4",
+    "vitepress-plugin-mermaid": "2.0.17"
+  }
+}
